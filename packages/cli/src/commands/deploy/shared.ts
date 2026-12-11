@@ -28,6 +28,7 @@ import {
 	createVersionsUploadProps,
 } from "../../lib/deploy-input.js";
 import { confirm } from "../../lib/dialog.js";
+import { markFilePathOptions } from "../../lib/file-options.js";
 import { log } from "../../lib/ui/log.js";
 import { runBuild } from "../build/index.js";
 import { createContainerDeployConfig } from "./containers.js";
@@ -43,6 +44,7 @@ import type { Argv } from "yargs";
  * (deploy triggers a deployment; versions create does not).
  */
 export function sharedUploadBuilder(yargs: Argv<CommonYargsOptions>) {
+	markFilePathOptions(yargs, "secrets-file");
 	return yargs
 		.option("prebuilt", {
 			type: "boolean",
