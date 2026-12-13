@@ -12,6 +12,11 @@ import {
 import yargs from "yargs";
 import { buildCli } from "../index.js";
 import { configureFileOptions, withFileOptions } from "../lib/file-options.js";
+import {
+	assembleBody,
+	loadSchemaFlagFiles,
+	schemaToFlags,
+} from "../lib/schema-flags.js";
 import { captureOutput } from "./helpers/capture-output.js";
 import { runCf } from "./helpers/run-cf.js";
 import type { TelemetryDispatcher } from "../lib/telemetry/dispatcher.js";
@@ -70,6 +75,19 @@ describe(":file options", () => {
 			file('{"name":"example.com"}\n'),
 		]);
 		expect(output.stdout()).toMatch(/"body": \{\s*"name": "example\.com"\s*\}/);
+	});
+
+	it("loads newline-terminated null for a null-only runtime field", async () => {
+		const descriptors = schemaToFlags(
+			{ type: "object", properties: { unset: { type: "null" } } },
+			{ commandFlags: [] }
+		);
+		const argv = { "unset:file": [file("null\n")] };
+		await loadSchemaFlagFiles(descriptors, argv);
+		expect(assembleBody(descriptors, argv)).toEqual({
+			body: { unset: null },
+			errors: [],
+		});
 	});
 
 	it("loads a boolean global flag and a numeric query option", async () => {

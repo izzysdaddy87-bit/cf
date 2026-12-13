@@ -1,6 +1,7 @@
 import { readFile, stat } from "node:fs/promises";
 import { markFileOptionsLoaded } from "./telemetry/lifecycle.js";
 import { sanitizeTerminalText } from "./ui/sanitize.js";
+import type { FlagDescriptor } from "./schema-flags.js";
 import type { Argv, Options } from "yargs";
 
 const SUFFIX = ":file";
@@ -184,10 +185,10 @@ export function registerSchemaFileOptions(yargs: OptionRegistrar): void {
 
 export async function resolveSchemaFileOptions(
 	argv: Record<string, unknown>,
-	fields: readonly { name: string; type: string }[],
+	fields: readonly Pick<FlagDescriptor, "name" | "type" | "schema">[],
 	camelCase: (name: string) => string
 ): Promise<void> {
-	for (const { name, type } of fields) {
+	for (const { name, type, schema } of fields) {
 		const option = `${name}${SUFFIX}`;
 		const alias = camelCase(name);
 		const aliasOption = `${alias}${SUFFIX}`;
@@ -202,7 +203,13 @@ export async function resolveSchemaFileOptions(
 			throw new Error(`Use either --${name} or --${option}, not both.`);
 		}
 		const text = await readValue(option, paths[0]);
-		argv[name] = type === "boolean" ? text.trim() : text;
+		const schemaType = schema.type;
+		const nullOnly =
+			schemaType === "null" ||
+			(Array.isArray(schemaType) &&
+				schemaType.length === 1 &&
+				schemaType[0] === "null");
+		argv[name] = type === "boolean" || nullOnly ? text.trim() : text;
 		markFileOptionsLoaded([name, alias]);
 		delete argv[option];
 		delete argv[aliasOption];
