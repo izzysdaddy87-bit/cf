@@ -647,7 +647,8 @@ option. Positional arguments, options that already take a file or directory
 path, and early startup flags (`--help`, `--version`, `--quiet`) do not support
 the suffix.
 Commands that forward unknown options (`cf dev` and `cf containers ssh`) do not
-interpret `:file` and forward it verbatim.
+interpret `:file` and forward it verbatim. The exception is `cf dev --local:file`,
+which is rejected because `cf dev` does not support `--local`.
 
 Generated builders register eligible options alongside their normal option
 definitions. Hand-written builders use `withFileOptions` for value options
