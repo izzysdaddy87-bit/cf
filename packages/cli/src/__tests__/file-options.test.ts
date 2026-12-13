@@ -90,6 +90,20 @@ describe(":file options", () => {
 		});
 	});
 
+	it("loads a generated option with a colon in its name", async () => {
+		const output = captureOutput();
+		await runCf([
+			"magic-transit",
+			"bgp-settings",
+			"update",
+			"--dry-run",
+			`--redistribute-static:wan:file=${file("false\n")}`,
+		]);
+		expect(JSON.parse(output.stdout()).body).toEqual({
+			redistribute: { "static:wan": false },
+		});
+	});
+
 	it("reports file option usage without logging file paths or values", async () => {
 		captureOutput();
 		const path = file("private-file-contents");

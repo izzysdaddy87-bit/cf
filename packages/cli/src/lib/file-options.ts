@@ -13,7 +13,7 @@ type RegisteredFileOption = {
 };
 
 export function fileOptionToken(token: string): string | undefined {
-	return /^--([\w-]+):file(?:=|$)/.exec(token)?.[1];
+	return /^--([\w:-]+):file(?:=|$)/.exec(token)?.[1];
 }
 
 const fileOptions = new WeakMap<
