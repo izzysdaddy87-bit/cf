@@ -8,7 +8,7 @@ import {
 	setNestedValue,
 } from "../../../lib/body-parser.js";
 import { validateBodyUnions } from "../../../lib/body-unions.js";
-import { registerFileOptions } from "../../../lib/file-options.js";
+import { registerFileOptionHandlers } from "../../../lib/file-options.js";
 import { generateFiles } from "../../helpers/cli-plugin.js";
 
 type Json = Record<string, unknown>;
@@ -87,7 +87,7 @@ function command(code: string) {
 			.replace("export default command;", "command;")
 	);
 	const module = new Script(source).runInNewContext({
-		registerFileOptions,
+		registerFileOptionHandlers,
 		compactBody,
 		parseBody,
 		setNestedValue,

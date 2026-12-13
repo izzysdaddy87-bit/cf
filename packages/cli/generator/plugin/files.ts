@@ -472,7 +472,7 @@ class Walk {
 			command,
 			ctx.hasAccountOrZoneScope
 		);
-		const builderBody = `registerFileOptions(yargs, ${stringify(fileOptions)});\n  return yargs\n      .usage(${quote(usage)})\n${builder.join("\n")};`;
+		const builderBody = `registerFileOptionHandlers(yargs, ${stringify(fileOptions)});\n  return yargs\n      .usage(${quote(usage)})\n${builder.join("\n")};`;
 		const declarations =
 			"type Args = InferArgs<typeof builder>;\n" +
 			((op.bodyUnions?.length ?? 0) > 0 && ctx.derived.hasBodyParams

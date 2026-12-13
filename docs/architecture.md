@@ -650,10 +650,11 @@ Commands that forward unknown options (`cf dev` and `cf containers ssh`) do not
 interpret `:file` and forward it verbatim. The exception is `cf dev --local:file`,
 which is rejected because `cf dev` does not support `--local`.
 
-Generated builders register eligible options alongside their normal option
+Generated builders register a file-loading handler for each eligible option
+requested with `:file`, alongside their normal option
 definitions. Hand-written builders use `withFileOptions` for value options
 and ordinary yargs `.option()` for options that already expect paths. The
-shared middleware loads registered inputs before validation and coercion.
+shared middleware invokes the registered handlers before validation and coercion.
 
 Binary multipart field flags take plain file paths. Each part preserves the
 file's bytes and uses its basename as the filename. Array flags accept

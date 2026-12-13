@@ -8,9 +8,16 @@ const SUFFIX = ":file";
 
 type FileOption = Pick<Options, "type" | "array" | "alias">;
 type OptionRegistrar = { option(name: string, definition: Options): unknown };
-type RegisteredFileOption = {
-	flags: [string, ...string[]];
-	definition: FileOption;
+type FileOptionContext = {
+	aliases: Record<string, string[]>;
+	defaulted?: Record<string, true>;
+};
+type FileOptionHandler = {
+	flags: string[];
+	load(
+		argv: Record<string, unknown>,
+		context: FileOptionContext
+	): Promise<void>;
 };
 
 export function fileOptionToken(token: string): string | undefined {
@@ -19,7 +26,7 @@ export function fileOptionToken(token: string): string | undefined {
 
 const fileOptions = new WeakMap<
 	object,
-	{ requested: Set<string>; registered: Map<string, RegisteredFileOption> }
+	{ requested: Set<string>; handlers: Map<string, FileOptionHandler> }
 >();
 
 const kebabCase = (name: string) =>
@@ -67,26 +74,32 @@ export function configureFileOptions(
 	if (requested.size === 0) {
 		return;
 	}
-	const registered = new Map<string, RegisteredFileOption>();
-	fileOptions.set(yargs, { requested, registered });
+	const handlers = new Map<string, FileOptionHandler>();
+	fileOptions.set(yargs, { requested, handlers });
 	yargs.middleware(async (argv) => {
-		const parsed = yargs.parsed as
-			| (Argv["parsed"] & { defaulted?: Record<string, true> })
-			| false;
+		const parsed = yargs.parsed as (Argv["parsed"] & FileOptionContext) | false;
 		if (argv.help || !parsed || parsed.error) {
 			return;
 		}
-		const { aliases, defaulted } = parsed;
-		for (const [
-			name,
-			{
-				flags: [flag],
-				definition,
-			},
-		] of registered) {
+		for (const handler of handlers.values()) {
+			await handler.load(argv, parsed);
+		}
+	}, true);
+}
+
+function createFileOptionHandler(
+	name: string,
+	flags: [string, ...string[]],
+	definition: FileOption
+): FileOptionHandler {
+	const [flag] = flags;
+	const isArray = definition.array || definition.type === "array";
+	return {
+		flags,
+		async load(argv, { aliases, defaulted }) {
 			const paths: unknown = argv[flag];
 			if (paths === undefined) {
-				continue;
+				return;
 			}
 			const names = [name, ...(aliases[name] ?? [])];
 			if (
@@ -95,7 +108,6 @@ export function configureFileOptions(
 			) {
 				throw new Error(`Use either --${name} or --${flag}, not both.`);
 			}
-			const isArray = definition.array || definition.type === "array";
 			if (!Array.isArray(paths) || (!isArray && paths.length !== 1)) {
 				throw new Error(
 					`--${flag} expects ${isArray ? "a file path" : "one file path"}.`
@@ -127,11 +139,11 @@ export function configureFileOptions(
 			for (const alias of [flag, ...(aliases[flag] ?? [])]) {
 				delete argv[alias];
 			}
-		}
-	}, true);
+		},
+	};
 }
 
-export function registerFileOptions(
+export function registerFileOptionHandlers(
 	yargs: OptionRegistrar,
 	options: Record<string, FileOption>
 ): void {
@@ -154,7 +166,10 @@ export function registerFileOptions(
 		const [flag, ...alias] = flags;
 		if (flag) {
 			yargs.option(flag, { ...companion, ...(alias.length ? { alias } : {}) });
-			state.registered.set(name, { flags: [flag, ...alias], definition });
+			state.handlers.set(
+				name,
+				createFileOptionHandler(name, [flag, ...alias], definition)
+			);
 		}
 	}
 }
@@ -163,7 +178,7 @@ export function withFileOptions<T, O extends Record<string, Options>>(
 	yargs: Argv<T>,
 	options: O
 ) {
-	registerFileOptions(yargs, options);
+	registerFileOptionHandlers(yargs, options);
 	return yargs.option(options);
 }
 
@@ -173,7 +188,7 @@ export function registerSchemaFileOptions(yargs: OptionRegistrar): void {
 		return;
 	}
 	const staticFlags = new Set(
-		[...state.registered.values()].flatMap(({ flags }) => flags)
+		[...state.handlers.values()].flatMap(({ flags }) => flags)
 	);
 	for (const name of state.requested) {
 		const flag = `${name}${SUFFIX}`;

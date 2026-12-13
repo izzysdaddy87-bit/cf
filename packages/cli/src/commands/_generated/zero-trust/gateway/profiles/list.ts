@@ -12,14 +12,14 @@ import {
 	resolveAccountIdSilent,
 } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
-import { registerFileOptions } from "#lib/file-options.js";
+import { registerFileOptionHandlers } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
-	registerFileOptions(yargs, {
+	registerFileOptionHandlers(yargs, {
 		filter: { type: "string", array: true },
 		search: { type: "string" },
 		"order-by": { type: "string" },

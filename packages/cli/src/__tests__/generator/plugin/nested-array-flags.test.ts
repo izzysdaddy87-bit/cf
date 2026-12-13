@@ -10,7 +10,7 @@ import {
 	parseObjectArray,
 	setNestedValue,
 } from "../../../lib/body-parser.js";
-import { registerFileOptions } from "../../../lib/file-options.js";
+import { registerFileOptionHandlers } from "../../../lib/file-options.js";
 import { finiteNumber } from "../../../lib/input-validation.js";
 import { generateFiles } from "../../helpers/cli-plugin.js";
 import type { CommandMeta } from "../../../lib/command-meta.js";
@@ -118,7 +118,7 @@ describe.each([true, false])(
 				const requestApi = vi.fn(async () => undefined);
 				const formatDryRun = vi.fn();
 				const command = new Script(source).runInNewContext({
-					registerFileOptions,
+					registerFileOptionHandlers,
 					compactBody,
 					finiteNumber,
 					parseBody,

@@ -7,7 +7,7 @@ import {
 	parseBody,
 	setNestedValue,
 } from "../../../lib/body-parser.js";
-import { registerFileOptions } from "../../../lib/file-options.js";
+import { registerFileOptionHandlers } from "../../../lib/file-options.js";
 import { generateFiles } from "../../helpers/cli-plugin.js";
 
 const network = {
@@ -114,7 +114,7 @@ function setup(code: string, initialFlags: string[] = []) {
 	const requestBody = vi.fn();
 	const formatDryRun = vi.fn();
 	const command = new Script(source).runInNewContext({
-		registerFileOptions,
+		registerFileOptionHandlers,
 		compactBody,
 		parseBody,
 		setNestedValue,

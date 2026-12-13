@@ -8,13 +8,13 @@ import type { ArgClassification } from "#lib/telemetry/index.js";
 import type { Argv, CommandModule } from "yargs";
 import { createCommandClient, getZoneId } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
-import { registerFileOptions } from "#lib/file-options.js";
+import { registerFileOptionHandlers } from "#lib/file-options.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
-	registerFileOptions(yargs, { "dry-run": { type: "boolean" } });
+	registerFileOptionHandlers(yargs, { "dry-run": { type: "boolean" } });
 	return yargs
 		.usage(
 			"$0 custom-hostnames quota get\n\nReturns custom hostname quota usage for a zone. The allocated quota is a soft limit; creating custom hostnames after usage exceeds this limit can still succeed until the hard cap is reached. Use the exceeded and hard_cap fields to track when usage is above the soft limit and when new custom hostname creation will be rejected."

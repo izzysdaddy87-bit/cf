@@ -19,7 +19,7 @@ import {
 } from "#lib/body-parser.js";
 import { validateBodyUnions } from "#lib/body-unions.js";
 import { formatDryRun } from "#lib/dry-run.js";
-import { registerFileOptions } from "#lib/file-options.js";
+import { registerFileOptionHandlers } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
@@ -30,7 +30,7 @@ import {
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
-	registerFileOptions(yargs, {
+	registerFileOptionHandlers(yargs, {
 		"git-repository-branch": { type: "string" },
 		"git-repository-provider-account-id": { type: "string" },
 		"git-repository-provider-account-name": { type: "string" },

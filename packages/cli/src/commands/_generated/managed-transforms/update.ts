@@ -9,13 +9,13 @@ import type { Argv, CommandModule } from "yargs";
 import { createCommandClient, getZoneId } from "#lib/auth.js";
 import { compactBody, parseBody, parseObjectArray } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
-import { registerFileOptions } from "#lib/file-options.js";
+import { registerFileOptionHandlers } from "#lib/file-options.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
-	registerFileOptions(yargs, {
+	registerFileOptionHandlers(yargs, {
 		"managed-request-headers": { type: "string" },
 		"managed-response-headers": { type: "string" },
 		"dry-run": { type: "boolean" },

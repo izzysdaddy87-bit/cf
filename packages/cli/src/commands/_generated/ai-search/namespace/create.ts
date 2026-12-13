@@ -17,7 +17,7 @@ import {
 	parseBody,
 } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
-import { registerFileOptions } from "#lib/file-options.js";
+import { registerFileOptionHandlers } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -25,7 +25,7 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
-	registerFileOptions(yargs, {
+	registerFileOptionHandlers(yargs, {
 		description: { type: "string" },
 		"public-endpoint-params-authorized-hosts": { type: "string", array: true },
 		"public-endpoint-params-chat-completions-endpoint-disabled": {

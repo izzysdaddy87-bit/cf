@@ -22,7 +22,7 @@ import { handleError } from "./lib/errors.js";
 import {
 	configureFileOptions,
 	fileOptionToken,
-	registerFileOptions,
+	registerFileOptionHandlers,
 } from "./lib/file-options.js";
 import {
 	BUILTIN_OPTIONS,
@@ -721,7 +721,7 @@ export function buildCli(rawArgs: string[], options: BuildCliOptions = {}) {
 			"persist-to": _persistTo,
 			...fileLoadableGlobals
 		} = GLOBAL_OPTIONS;
-		registerFileOptions(parser, fileLoadableGlobals);
+		registerFileOptionHandlers(parser, fileLoadableGlobals);
 	}
 	const cli = parser
 		.options(GLOBAL_OPTIONS)
