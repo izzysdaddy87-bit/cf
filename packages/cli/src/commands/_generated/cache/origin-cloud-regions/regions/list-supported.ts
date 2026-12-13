@@ -8,11 +8,13 @@ import type { ArgClassification } from "#lib/telemetry/index.js";
 import type { Argv, CommandModule } from "yargs";
 import { createCommandClient, getZoneId } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, { "dry-run": { type: "boolean" } });
 	return yargs
 		.usage(
 			"$0 cache origin-cloud-regions regions list-supported\n\nReturns the cloud vendors and regions that are valid values for origin cloud region mappings. Each region includes the Tiered Cache upper-tier colocation codes that will be used for cache routing when a mapping targeting that region is active. Requires the zone to have Tiered Cache enabled."

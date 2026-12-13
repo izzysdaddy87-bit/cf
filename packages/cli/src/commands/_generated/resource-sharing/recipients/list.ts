@@ -12,6 +12,7 @@ import {
 	resolveAccountIdSilent,
 } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -19,6 +20,13 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"share-id": { type: "string" },
+		"include-resources": { type: "boolean" },
+		page: { type: "number" },
+		"per-page": { type: "number" },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			'$0 resource-sharing recipients list\n\nList share recipients by share ID. Returns **all** recipients regardless of their `association_status` (associating, associated, disassociating, disassociated). Callers that want only "active" recipients must filter client-side on the `association_status` field.'

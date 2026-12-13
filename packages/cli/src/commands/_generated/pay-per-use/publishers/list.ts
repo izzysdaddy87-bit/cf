@@ -12,6 +12,7 @@ import {
 	resolveAccountIdSilent,
 } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -19,6 +20,11 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		cursor: { type: "string" },
+		"per-page": { type: "number" },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			"$0 pay-per-use publishers list\n\nReturns every pay-per-use publisher a buyer can propose a deal to, with the description, covered domains, suggested prices and labels the publisher shows every buyer. Suggested prices are guidance only and do not constrain deal prices. Items are ordered alphabetically by publisher_name, ignoring case and accents, then by publisher_id; a publisher renamed while you paginate can be skipped or listed twice. The requesting account must have the pay-per-use operator entitlement."

@@ -8,11 +8,26 @@ import type { ArgClassification } from "#lib/telemetry/index.js";
 import type { Argv, CommandModule } from "yargs";
 import { createCommandClient } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"agg-interval": { type: "string" },
+		name: { type: "string", array: true },
+		"date-range": { type: "string", array: true },
+		"date-start": { type: "string", array: true },
+		"date-end": { type: "string", array: true },
+		severity: { type: "string", array: true },
+		state: { type: "string", array: true },
+		kev: { type: "boolean" },
+		assigner: { type: "string", array: true },
+		"cvss-source": { type: "string", array: true },
+		format: { type: "string" },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			"$0 radar cves timeseries\n\nRetrieves the number of CVEs published over time, by publication date (UTC). Counts published CVEs unless filtered by state. `1h` intervals cover up to the last 7 days."

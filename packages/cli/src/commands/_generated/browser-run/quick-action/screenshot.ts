@@ -18,6 +18,7 @@ import {
 	setNestedValue,
 } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -26,6 +27,59 @@ import { fetchRawBytes, writeRawOutput } from "#lib/raw-fetch.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"cache-ttl": { type: "number" },
+		browser: { type: "string" },
+		"action-timeout": { type: "number" },
+		"add-script-tag": { type: "string" },
+		"add-style-tag": { type: "string" },
+		"allow-request-pattern": { type: "string", array: true },
+		"allow-resource-types": { type: "string", array: true },
+		"authenticate-password": { type: "string" },
+		"authenticate-username": { type: "string" },
+		"best-attempt": { type: "boolean" },
+		cookies: { type: "string" },
+		"emulate-media-type": { type: "string" },
+		"goto-options-referer": { type: "string" },
+		"goto-options-referrer-policy": { type: "string" },
+		"goto-options-timeout": { type: "number" },
+		html: { type: "string" },
+		"reject-request-pattern": { type: "string", array: true },
+		"reject-resource-types": { type: "string", array: true },
+		"screenshot-options-capture-beyond-viewport": { type: "boolean" },
+		"screenshot-options-clip-height": { type: "number" },
+		"screenshot-options-clip-scale": { type: "number" },
+		"screenshot-options-clip-width": { type: "number" },
+		"screenshot-options-clip-x": { type: "number" },
+		"screenshot-options-clip-y": { type: "number" },
+		"screenshot-options-encoding": { type: "string" },
+		"screenshot-options-from-surface": { type: "boolean" },
+		"screenshot-options-full-page": { type: "boolean" },
+		"screenshot-options-omit-background": { type: "boolean" },
+		"screenshot-options-optimize-for-speed": { type: "boolean" },
+		"screenshot-options-quality": { type: "number" },
+		"screenshot-options-type": { type: "string" },
+		"scroll-page": { type: "boolean" },
+		selector: { type: "string" },
+		"set-extra-httpheaders": { type: "string" },
+		"set-java-script-enabled": { type: "boolean" },
+		url: { type: "string" },
+		"user-agent": { type: "string" },
+		"viewport-device-scale-factor": { type: "number" },
+		"viewport-has-touch": { type: "boolean" },
+		"viewport-height": { type: "number" },
+		"viewport-is-landscape": { type: "boolean" },
+		"viewport-is-mobile": { type: "boolean" },
+		"viewport-width": { type: "number" },
+		"wait-for-selector-hidden": { type: "boolean" },
+		"wait-for-selector-selector": { type: "string" },
+		"wait-for-selector-timeout": { type: "number" },
+		"wait-for-selector-visible": { type: "boolean" },
+		"wait-for-timeout": { type: "number" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+		text: { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			"$0 browser-run quick-action screenshot\n\nTakes a screenshot of a webpage from provided URL or HTML. Control page loading with `gotoOptions` and `waitFor*` options. Customize screenshots with `viewport`, `fullPage`, `clip` and others."

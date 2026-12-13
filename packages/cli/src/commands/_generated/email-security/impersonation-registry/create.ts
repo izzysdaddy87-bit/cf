@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -21,6 +22,18 @@ import { promptForRequiredField } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		comments: { type: "string" },
+		"directory-id": { type: "number" },
+		"directory-node-id": { type: "number" },
+		email: { type: "string" },
+		"external-directory-node-id": { type: "string" },
+		"is-email-regex": { type: "boolean" },
+		name: { type: "string" },
+		provenance: { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 email-security impersonation-registry create\n\nCreates a new entry in the impersonation registry to protect against impersonation. Emails attempting to impersonate this identity will be flagged. Supports regex patterns for flexible email matching."

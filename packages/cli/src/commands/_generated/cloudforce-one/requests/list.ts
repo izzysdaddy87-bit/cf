@@ -12,6 +12,7 @@ import {
 	resolveAccountIdSilent,
 } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -19,6 +20,26 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"project-type": { type: "string" },
+		page: { type: "number" },
+		"page-size": { type: "number" },
+		status: { type: "string" },
+		search: { type: "string" },
+		"created-by": { type: "string" },
+		assignee: { type: "string" },
+		"request-type": { type: "string" },
+		priority: { type: "string" },
+		tlp: { type: "string" },
+		id: { type: "string" },
+		"readable-id": { type: "string" },
+		summary: { type: "string" },
+		"filter-account-id": { type: "string" },
+		metadata: { type: "string" },
+		"order-by": { type: "string" },
+		order: { type: "string" },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			"$0 cloudforce-one requests list\n\nRetrieves a paginated list of RFIs with filtering and sorting options."

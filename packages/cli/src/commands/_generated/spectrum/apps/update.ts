@@ -9,6 +9,7 @@ import type { Argv, CommandModule } from "yargs";
 import { createCommandClient, getZoneId } from "#lib/auth.js";
 import { compactBody, parseBody, parseScalarValue } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
@@ -16,6 +17,29 @@ import { promptForRequiredField } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"argo-smart-routing": { type: "boolean" },
+		"dns-name": { type: "string" },
+		"dns-type": { type: "string" },
+		"edge-alpn-protocols": { type: "string", array: true },
+		"edge-ips-connectivity": { type: "string" },
+		"edge-ips-type": { type: "string" },
+		"edge-ips-ips": { type: "string", array: true },
+		"ip-firewall": { type: "boolean" },
+		"origin-direct": { type: "string", array: true },
+		"origin-dns-name": { type: "string" },
+		"origin-dns-ttl": { type: "number" },
+		"origin-dns-type": { type: "string" },
+		"origin-port": { type: "string" },
+		"origin-worker-id": { type: "string" },
+		protocol: { type: "string" },
+		"proxy-protocol": { type: "string" },
+		tls: { type: "string" },
+		"traffic-type": { type: "string" },
+		"virtual-network-id": { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 spectrum apps update <app-id>\n\nUpdates a previously existing application's configuration that uses a name for the origin."

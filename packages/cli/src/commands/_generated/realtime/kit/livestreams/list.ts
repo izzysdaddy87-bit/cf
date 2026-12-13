@@ -12,6 +12,7 @@ import {
 	resolveAccountIdSilent,
 } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -19,6 +20,17 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"app-id": { type: "string" },
+		"exclude-meetings": { type: "boolean" },
+		"per-page": { type: "number" },
+		"page-no": { type: "number" },
+		status: { type: "string" },
+		"start-time": { type: "string" },
+		"end-time": { type: "string" },
+		"sort-order": { type: "string" },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			"$0 realtime kit livestreams list\n\nReturns details of livestreams associated with the given App ID. It includes livestreams created by your App and RealtimeKit meetings that are livestreamed by your App. If you only want details of livestreams created by your App and not RealtimeKit meetings, you can use the `exclude_meetings` query parameter."

@@ -9,11 +9,26 @@ import type { Argv, CommandModule } from "yargs";
 import { createCommandClient } from "#lib/auth.js";
 import { compactBody, parseBody, parseObjectArray } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"app-install-id": { type: "string" },
+		"component-values": { type: "string" },
+		frequency: { type: "string" },
+		"rate-plan-currency": { type: "string" },
+		"rate-plan-externally-managed": { type: "boolean" },
+		"rate-plan-id": { type: "string" },
+		"rate-plan-is-contract": { type: "boolean" },
+		"rate-plan-public-name": { type: "string" },
+		"rate-plan-scope": { type: "string" },
+		"rate-plan-sets": { type: "string", array: true },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 user subscriptions update <identifier>\n\nUpdates a user's subscriptions."

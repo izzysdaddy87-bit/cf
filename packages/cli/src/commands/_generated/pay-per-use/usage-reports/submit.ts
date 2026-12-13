@@ -12,7 +12,7 @@ import {
 	resolveAccountIdSilent,
 } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
-import { markFilePathOptions } from "#lib/file-options.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { readFileForFlag } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -20,7 +20,10 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
-	markFilePathOptions(yargs, "file");
+	registerFileOptions(yargs, {
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 pay-per-use usage-reports submit\n\nValidates and submits a usage report for an active Pay Per Use participant. The complete report is rejected if any item is invalid."

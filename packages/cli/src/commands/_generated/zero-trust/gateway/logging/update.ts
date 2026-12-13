@@ -13,12 +13,24 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"redact-pii": { type: "boolean" },
+		"settings-by-rule-type-dns-log-all": { type: "boolean" },
+		"settings-by-rule-type-dns-log-blocks": { type: "boolean" },
+		"settings-by-rule-type-http-log-all": { type: "boolean" },
+		"settings-by-rule-type-http-log-blocks": { type: "boolean" },
+		"settings-by-rule-type-l4-log-all": { type: "boolean" },
+		"settings-by-rule-type-l4-log-blocks": { type: "boolean" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 zero-trust gateway logging update\n\nUpdate logging settings for the current Zero Trust account."

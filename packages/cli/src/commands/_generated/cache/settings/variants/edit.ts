@@ -9,11 +9,27 @@ import type { Argv, CommandModule } from "yargs";
 import { createCommandClient, getZoneId } from "#lib/auth.js";
 import { compactBody, parseBody } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"value-avif": { type: "string", array: true },
+		"value-bmp": { type: "string", array: true },
+		"value-gif": { type: "string", array: true },
+		"value-jp2": { type: "string", array: true },
+		"value-jpeg": { type: "string", array: true },
+		"value-jpg": { type: "string", array: true },
+		"value-jpg2": { type: "string", array: true },
+		"value-png": { type: "string", array: true },
+		"value-tif": { type: "string", array: true },
+		"value-tiff": { type: "string", array: true },
+		"value-webp": { type: "string", array: true },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 cache settings variants edit\n\nVariant support enables caching variants of images with certain file extensions in addition to the original. This only applies when the origin server sends the 'Vary: Accept' response header. If the origin server sends 'Vary: Accept' but does not serve the variant requested, the response will not be cached. This will be indicated with BYPASS cache status in the response headers."

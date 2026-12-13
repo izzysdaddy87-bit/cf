@@ -14,6 +14,7 @@ import {
 import { compactBody, parseBody, parseObjectArray } from "#lib/body-parser.js";
 import { validateBodyUnions } from "#lib/body-unions.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -22,6 +23,49 @@ import { promptForRequiredEnumField } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"definition-additional-criteria": { type: "string" },
+		"definition-criterion-selections-add": { type: "string", array: true },
+		"definition-criterion-selections-remove": { type: "string", array: true },
+		"definition-event-source": { type: "string" },
+		"definition-mode": { type: "string" },
+		"definition-question-mode": { type: "string" },
+		"definition-question-value": { type: "string" },
+		"definition-schema-version": { type: "number" },
+		"definition-selections-actor-notes": { type: "string" },
+		"definition-selections-actor-types-mode": { type: "string" },
+		"definition-selections-actor-types-value": { type: "string", array: true },
+		"definition-selections-actors-add": { type: "string", array: true },
+		"definition-selections-actors-remove": { type: "string", array: true },
+		"definition-selections-attributed-countries": {
+			type: "string",
+			array: true,
+		},
+		"definition-selections-countries-mode": { type: "string" },
+		"definition-selections-countries-value": { type: "string", array: true },
+		"definition-selections-cves": { type: "string", array: true },
+		"definition-selections-excluded-actors": { type: "string", array: true },
+		"definition-selections-key-suppliers-mode": { type: "string" },
+		"definition-selections-key-suppliers-value": { type: "string" },
+		"definition-selections-malware-tools": { type: "string", array: true },
+		"definition-selections-motivations-mode": { type: "string" },
+		"definition-selections-motivations-value": { type: "string", array: true },
+		"definition-selections-peers-mode": { type: "string" },
+		"definition-selections-peers-value": { type: "string" },
+		"definition-selections-sectors-mode": { type: "string" },
+		"definition-selections-sectors-value": { type: "string", array: true },
+		"definition-selections-targets-mode": { type: "string" },
+		"definition-selections-targets-value": { type: "string", array: true },
+		"definition-selections-technique-ids": { type: "string", array: true },
+		"definition-selections-technologies-mode": { type: "string" },
+		"definition-selections-technologies-value": { type: "string", array: true },
+		"definition-title-mode": { type: "string" },
+		"definition-title-value": { type: "string" },
+		"definition-topic-id": { type: "string" },
+		"definition-relevance-criteria": { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 cloudforce-one priority-intelligence resolve\n\nReturns the requirement and event query that saving `definition` would generate, using the account's current organization profile and topic. `resolved.issues` lists problems that would block saving, and `resolved.notices` inputs that would be ignored. The query is compiled for `resolved.event_source`, `operational` unless `definition.event_source` is `analytics`: search only datasets of that kind. Analytics events have no tags, so their CVEs are matched in event text. Search events with `resolved.event_plan.branches`: a beta value for running searches, not a stable contract, which changes whenever a topic's event rules change. Show `resolved.event_plan.rules[].explanation` to explain matches. Send `resolved.based_on` with the save so it fails with 409 if the profile or topic changes in between. Nothing is saved, and no model is called."

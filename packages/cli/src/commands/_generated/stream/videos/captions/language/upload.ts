@@ -12,7 +12,7 @@ import {
 	resolveAccountIdSilent,
 } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
-import { markFilePathOptions } from "#lib/file-options.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { readFileForFlag } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -20,7 +20,11 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
-	markFilePathOptions(yargs, "file");
+	registerFileOptions(yargs, {
+		identifier: { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 stream videos captions language upload <language>\n\nUploads the caption or subtitle file to the endpoint for a specific BCP47 language. One caption or subtitle file per language is allowed."

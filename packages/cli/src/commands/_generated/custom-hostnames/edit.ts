@@ -14,11 +14,34 @@ import {
 	parseObjectArray,
 } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"custom-metadata": { type: "string" },
+		"custom-origin-server": { type: "string" },
+		"custom-origin-sni": { type: "string" },
+		"ssl-bundle-method": { type: "string" },
+		"ssl-certificate-authority": { type: "string" },
+		"ssl-cloudflare-branding": { type: "boolean" },
+		"ssl-custom-cert-bundle": { type: "string" },
+		"ssl-custom-certificate": { type: "string" },
+		"ssl-custom-csr-id": { type: "string" },
+		"ssl-custom-key": { type: "string" },
+		"ssl-method": { type: "string" },
+		"ssl-settings-ciphers": { type: "string", array: true },
+		"ssl-settings-early-hints": { type: "string" },
+		"ssl-settings-http2": { type: "string" },
+		"ssl-settings-min-tls-version": { type: "string" },
+		"ssl-settings-tls-1-3": { type: "string" },
+		"ssl-type": { type: "string" },
+		"ssl-wildcard": { type: "boolean" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 custom-hostnames edit <custom-hostname-id>\n\nModify SSL configuration for a custom hostname. When sent with SSL config that matches existing config, used to indicate that hostname should pass domain control validation (DCV). Can also be used to change validation type, e.g., from 'http' to 'email'. Bundle an existing certificate with another certificate by using the \"custom_cert_bundle\" field. The bundling process supports combining certificates as long as the following condition is met. One certificate must use the RSA algorithm, and the other must use the ECDSA algorithm."

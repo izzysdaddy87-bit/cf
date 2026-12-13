@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, parseJsonMap } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -20,6 +21,23 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"allowed-origins": { type: "string", array: true },
+		creator: { type: "string" },
+		"max-duration-seconds": { type: "number" },
+		meta: { type: "string" },
+		"public-details-channel-link": { type: "string" },
+		"public-details-logo": { type: "string" },
+		"public-details-share-link": { type: "string" },
+		"public-details-title": { type: "string" },
+		"require-signed-urls": { type: "boolean" },
+		"scheduled-deletion": { type: "string" },
+		"thumbnail-timestamp-pct": { type: "number" },
+		uid: { type: "string" },
+		"upload-expiry": { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 stream videos edit <identifier>\n\nEdit details for a single video."

@@ -8,12 +8,29 @@ import type { ArgClassification } from "#lib/telemetry/index.js";
 import type { Argv, CommandModule } from "yargs";
 import { createCommandClient } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"agg-interval": { type: "string" },
+		name: { type: "string", array: true },
+		"date-range": { type: "string", array: true },
+		"date-start": { type: "string", array: true },
+		"date-end": { type: "string", array: true },
+		severity: { type: "string", array: true },
+		state: { type: "string", array: true },
+		kev: { type: "boolean" },
+		assigner: { type: "string", array: true },
+		"cvss-source": { type: "string", array: true },
+		"limit-per-group": { type: "number" },
+		normalization: { type: "string" },
+		format: { type: "string" },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			"$0 radar cves timeseries-groups <dimension>\n\nRetrieves the distribution of CVEs published over time by the specified dimension, for the dimension’s top items in the date range. Single-valued dimensions group the rest under `other`; percentages divide by the CVEs published in each interval. A CVE counts once in each of its `cwe`, `vendor` and `cvss_version` values, so with `normalization=PERCENTAGE` their percentages can add up to more than 100%, and `meta.normalization` is `OVERLAPPED_PERCENTAGE`. They only accept the `severity` and `kev` filters."

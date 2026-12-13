@@ -1,4 +1,5 @@
 import { CliExit } from "./cli-exit.js";
+import { registerFileOptions, withFileOptions } from "./file-options.js";
 import type { HandWrittenDryRunStrategy } from "../commands/hand-written.js";
 import type { Argv, CommandModule } from "yargs";
 
@@ -19,6 +20,7 @@ export function withHandWrittenDryRun<T, U>(
 	return {
 		...command,
 		builder: (yargs) => {
+			registerFileOptions(yargs, { "dry-run": { type: "boolean" } });
 			const withDryRun = yargs.option("dry-run", {
 				type: "boolean",
 				default: false,
@@ -52,7 +54,7 @@ export function withHandWrittenDryRun<T, U>(
 				return builder(withDryRun) as Argv<U>;
 			}
 			if (builder !== undefined) {
-				return withDryRun.options(builder) as unknown as Argv<U>;
+				return withFileOptions(withDryRun, builder) as unknown as Argv<U>;
 			}
 			return withDryRun as Argv<U>;
 		},

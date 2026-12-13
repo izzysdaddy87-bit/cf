@@ -13,12 +13,39 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		address: { type: "string" },
+		address2: { type: "string" },
+		"bank-account-type": { type: "string" },
+		"bank-code": { type: "string" },
+		"bank-country": { type: "string" },
+		"bank-name": { type: "string" },
+		"bank-routing-number": { type: "string" },
+		"cashapp-cash-tag": { type: "string" },
+		city: { type: "string" },
+		country: { type: "string" },
+		default: { type: "boolean" },
+		"device-data": { type: "string" },
+		"first-name": { type: "string" },
+		"last-name": { type: "string" },
+		"nick-name": { type: "string" },
+		"payment-account-email": { type: "string" },
+		"payment-email": { type: "string" },
+		"payment-gateway": { type: "string" },
+		"payment-nonce": { type: "string" },
+		state: { type: "string" },
+		type: { type: "string" },
+		zipcode: { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 accounts billing payment-methods create\n\nCreates a new payment method for an account."

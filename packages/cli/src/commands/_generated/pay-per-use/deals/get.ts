@@ -12,12 +12,14 @@ import {
 	resolveAccountIdSilent,
 } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, { "dry-run": { type: "boolean" } });
 	return yargs
 		.usage(
 			"$0 pay-per-use deals get <deal-id>\n\nReturns a pay-per-use deal the requesting account is the buyer or the publisher of, with its price agreements. Any other deal is not found. cf_percentage_cut is shown only to the publisher."

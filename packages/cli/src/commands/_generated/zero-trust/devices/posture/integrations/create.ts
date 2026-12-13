@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
@@ -23,6 +24,21 @@ import {
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"integration-config-api-url": { type: "string" },
+		"integration-config-auth-url": { type: "string" },
+		"integration-config-client-id": { type: "string" },
+		"integration-config-client-secret": { type: "string" },
+		"integration-config-customer-id": { type: "string" },
+		"integration-config-client-key": { type: "string" },
+		"integration-config-access-client-id": { type: "string" },
+		"integration-config-access-client-secret": { type: "string" },
+		interval: { type: "string" },
+		name: { type: "string" },
+		type: { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 zero-trust devices posture integrations create\n\nCreate a new device posture integration."

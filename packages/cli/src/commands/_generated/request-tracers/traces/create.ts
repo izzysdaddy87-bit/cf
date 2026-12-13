@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, parseJsonMap } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -21,6 +22,32 @@ import { promptForRequiredField } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"body-base64": { type: "string" },
+		"body-json": { type: "string" },
+		"body-plain-text": { type: "string" },
+		"context-bot-score": { type: "number" },
+		"context-geoloc-city": { type: "string" },
+		"context-geoloc-continent": { type: "string" },
+		"context-geoloc-is-eu-country": { type: "boolean" },
+		"context-geoloc-iso-code": { type: "string" },
+		"context-geoloc-latitude": { type: "number" },
+		"context-geoloc-longitude": { type: "number" },
+		"context-geoloc-postal-code": { type: "string" },
+		"context-geoloc-region-code": { type: "string" },
+		"context-geoloc-subdivision-2-iso-code": { type: "string" },
+		"context-geoloc-timezone": { type: "string" },
+		"context-skip-challenge": { type: "boolean" },
+		"context-threat-score": { type: "number" },
+		cookies: { type: "string" },
+		headers: { type: "string" },
+		method: { type: "string" },
+		protocol: { type: "string" },
+		"skip-response": { type: "boolean" },
+		url: { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 request-tracers traces create\n\nTraces a simulated HTTP request through Cloudflare's edge to analyze how rules, settings, and configurations would process the request. Useful for debugging firewall rules, page rules, and other request transformations without sending actual traffic. Supports custom headers, cookies, body content, and geolocation context."

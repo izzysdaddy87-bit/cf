@@ -8,12 +8,30 @@ import type { ArgClassification } from "#lib/telemetry/index.js";
 import type { Argv, CommandModule } from "yargs";
 import { createCommandClient, getZoneId } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		hosts: { type: "string" },
+		page: { type: "string" },
+		"per-page": { type: "number" },
+		"order-by": { type: "string" },
+		direction: { type: "string" },
+		"page-url": { type: "string" },
+		export: { type: "string" },
+		name: { type: "string" },
+		secure: { type: "boolean" },
+		"http-only": { type: "boolean" },
+		"same-site": { type: "string" },
+		type: { type: "string" },
+		path: { type: "string" },
+		domain: { type: "string" },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			"$0 client-side-security cookies list\n\nLists cookies detected on the zone."

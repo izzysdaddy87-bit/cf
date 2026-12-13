@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
@@ -20,6 +21,32 @@ import { promptForRequiredEnumField } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		action: { type: "string" },
+		comment: { type: "string" },
+		destination: { type: "string" },
+		"expected-disposition": { type: "string" },
+		"search-params-action-log": { type: "boolean" },
+		"search-params-alert-id": { type: "string" },
+		"search-params-delivery-status": { type: "string" },
+		"search-params-detections-only": { type: "boolean" },
+		"search-params-domain": { type: "string" },
+		"search-params-end": { type: "string" },
+		"search-params-exact-subject": { type: "string" },
+		"search-params-final-disposition": { type: "string" },
+		"search-params-message-action": { type: "string" },
+		"search-params-message-id": { type: "string" },
+		"search-params-metric": { type: "string" },
+		"search-params-query": { type: "string" },
+		"search-params-recipient": { type: "string" },
+		"search-params-sender": { type: "string" },
+		"search-params-smtp-helo-ip": { type: "string" },
+		"search-params-start": { type: "string" },
+		"search-params-subject": { type: "string" },
+		"search-params-submissions": { type: "boolean" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 email-security bulk-actions create\n\nCreates a new bulk action job to move or release messages that match the provided search parameters. To move or release an explicit list of known messages instead of a search, use the move or release endpoints."

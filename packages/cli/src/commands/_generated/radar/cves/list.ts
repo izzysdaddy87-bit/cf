@@ -8,12 +8,32 @@ import type { ArgClassification } from "#lib/telemetry/index.js";
 import type { Argv, CommandModule } from "yargs";
 import { createCommandClient } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		query: { type: "string" },
+		severity: { type: "string", array: true },
+		state: { type: "string", array: true },
+		kev: { type: "boolean" },
+		assigner: { type: "string", array: true },
+		"cvss-source": { type: "string", array: true },
+		"score-min": { type: "number" },
+		"score-max": { type: "number" },
+		"date-range": { type: "string" },
+		"date-start": { type: "string" },
+		"date-end": { type: "string" },
+		"sort-by": { type: "string" },
+		"sort-order": { type: "string" },
+		limit: { type: "number" },
+		offset: { type: "number" },
+		format: { type: "string" },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			"$0 radar cves list\n\nRetrieves CVEs, newest first by default, from the CVE List and NVD, with CISA KEV entries. Filters work as in the CVE stats, plus a lead CVSS score range and a published date range. `totalCount` is how many CVEs match."

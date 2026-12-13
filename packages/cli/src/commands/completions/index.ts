@@ -32,6 +32,7 @@ import type { CommandMeta, OptionMeta } from "../../lib/metadata.js";
 import type { Shell } from "./install.js";
 import type { Command, RootCommand } from "@bomb.sh/tab";
 import type { CommandModule } from "yargs";
+import { withFileOptions } from "#lib/file-options.js";
 
 /** Global flags that work on every command. Mirrors `src/index.ts:buildCli`. */
 const GLOBAL_FLAGS: ReadonlyArray<{
@@ -171,18 +172,21 @@ const completeCommand: CommandModule<object, CompleteArgs> & {
 	describe: "Generate and handle shell completions",
 
 	builder: (yargs) =>
-		yargs
-			.positional("shell", {
+		withFileOptions(
+			yargs.positional("shell", {
 				type: "string",
 				choices: SHELLS,
 				description: "Shell type to generate completions for",
-			})
-			.option("install", {
-				type: "boolean",
-				default: false,
-				description:
-					"Write the script to cf's config directory for your shell rc to source, instead of printing it",
-			})
+			}),
+			{
+				install: {
+					type: "boolean",
+					default: false,
+					description:
+						"Write the script to cf's config directory for your shell rc to source, instead of printing it",
+				},
+			}
+		)
 			.example(
 				"cf complete zsh --install",
 				"Install zsh completions, then add the printed line to ~/.zshrc"

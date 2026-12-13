@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, parseObjectArray } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -20,6 +21,33 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"tunnel-config-ingress": { type: "string" },
+		"tunnel-config-origin-request-access-aud-tag": {
+			type: "string",
+			array: true,
+		},
+		"tunnel-config-origin-request-access-required": { type: "boolean" },
+		"tunnel-config-origin-request-access-team-name": { type: "string" },
+		"tunnel-config-origin-request-ca-pool": { type: "string" },
+		"tunnel-config-origin-request-connect-timeout": { type: "number" },
+		"tunnel-config-origin-request-disable-chunked-encoding": {
+			type: "boolean",
+		},
+		"tunnel-config-origin-request-http2origin": { type: "boolean" },
+		"tunnel-config-origin-request-http-host-header": { type: "string" },
+		"tunnel-config-origin-request-keep-alive-connections": { type: "number" },
+		"tunnel-config-origin-request-keep-alive-timeout": { type: "number" },
+		"tunnel-config-origin-request-match-snito-host": { type: "boolean" },
+		"tunnel-config-origin-request-no-happy-eyeballs": { type: "boolean" },
+		"tunnel-config-origin-request-no-tlsverify": { type: "boolean" },
+		"tunnel-config-origin-request-origin-server-name": { type: "string" },
+		"tunnel-config-origin-request-proxy-type": { type: "string" },
+		"tunnel-config-origin-request-tcp-keep-alive": { type: "number" },
+		"tunnel-config-origin-request-tls-timeout": { type: "number" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 tunnels config update <tunnel-id>\n\nReplaces the configuration for a remotely managed Cloudflare Tunnel, including its ingress rules and origin request settings."

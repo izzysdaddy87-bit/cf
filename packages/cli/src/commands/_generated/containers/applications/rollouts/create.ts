@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, parseObjectArray } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -24,6 +25,23 @@ import {
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		description: { type: "string" },
+		kind: { type: "string" },
+		percentage: { type: "number" },
+		"step-percentage": { type: "number" },
+		steps: { type: "string" },
+		strategy: { type: "string" },
+		"target-configuration-authorized-keys": { type: "string" },
+		"target-configuration-command": { type: "string", array: true },
+		"target-configuration-entrypoint": { type: "string", array: true },
+		"target-configuration-environment-variables": { type: "string" },
+		"target-configuration-image": { type: "string" },
+		"target-configuration-instance-type": { type: "string" },
+		"target-configuration-observability-logs-enabled": { type: "boolean" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			'$0 containers applications rollouts create <application-id>\n\nCreates a rollout to update the application\'s configuration across instances with minimal downtime. Rollouts apply only to scheduler-backed applications with `scheduling_policy: "default"`. Versions and rollouts do not apply to applications with `scheduling_policy: "durable_object"`.'

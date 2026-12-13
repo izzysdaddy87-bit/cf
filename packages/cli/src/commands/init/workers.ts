@@ -23,6 +23,7 @@ import { VERSION } from "../../version.js";
 import { renderWorkerTemplate } from "./template.js";
 import type { CommonYargsOptions, InferArgs } from "../../lib/cli-types.js";
 import type { Argv } from "yargs";
+import { withFileOptions } from "#lib/file-options.js";
 
 export const PACKAGE_MANAGERS = ["npm", "pnpm", "yarn", "bun"] as const;
 
@@ -31,23 +32,27 @@ export type PackageManager = (typeof PACKAGE_MANAGERS)[number];
 const IGNORED_DIRECTORY_ENTRIES = new Set([".git"]);
 
 export function initBuilder(yargs: Argv<CommonYargsOptions>) {
-	return yargs
-		.positional("directory", {
+	return withFileOptions(
+		yargs.positional("directory", {
 			type: "string",
 			describe:
 				"Directory to initialize; created when missing (prompts when omitted; use . for the current directory)",
-		})
-		.option("install", {
-			type: "boolean",
-			default: true,
-			describe:
-				"Install dependencies after creating a new project (use --no-install to skip)",
-		})
-		.option("package-manager", {
-			type: "string",
-			choices: PACKAGE_MANAGERS,
-			describe: "Package manager for a new project (prompts when interactive)",
-		});
+		}),
+		{
+			install: {
+				type: "boolean",
+				default: true,
+				describe:
+					"Install dependencies after creating a new project (use --no-install to skip)",
+			},
+			"package-manager": {
+				type: "string",
+				choices: PACKAGE_MANAGERS,
+				describe:
+					"Package manager for a new project (prompts when interactive)",
+			},
+		}
+	);
 }
 
 export type InitArgs = InferArgs<typeof initBuilder>;

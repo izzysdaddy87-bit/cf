@@ -19,6 +19,7 @@ import {
 	parseObjectArray,
 } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -26,6 +27,96 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		namespace: { type: "string" },
+		"ai-gateway-id": { type: "string" },
+		"ai-search-model": { type: "string" },
+		cache: { type: "boolean" },
+		"cache-threshold": { type: "string" },
+		"cache-ttl": { type: "number" },
+		chunk: { type: "boolean" },
+		"chunk-overlap": { type: "number" },
+		"chunk-size": { type: "number" },
+		"custom-metadata": { type: "string" },
+		"embedding-model": { type: "string" },
+		"fusion-method": { type: "string" },
+		"hybrid-search-enabled": { type: "boolean" },
+		"index-method-keyword": { type: "boolean" },
+		"index-method-vector": { type: "boolean" },
+		"indexing-options-file-summary": { type: "boolean" },
+		"indexing-options-keyword-tokenizer": { type: "string" },
+		"indexing-options-use-ocr": { type: "boolean" },
+		"max-num-results": { type: "number" },
+		"metadata-created-from-aisearch-wizard": { type: "boolean" },
+		"metadata-created-from-emdash-plugin-type": { type: "string" },
+		"metadata-created-from-emdash-plugin-version": { type: "string" },
+		"metadata-worker-domain": { type: "string" },
+		"public-endpoint-params-authorized-hosts": { type: "string", array: true },
+		"public-endpoint-params-chat-completions-endpoint-disabled": {
+			type: "boolean",
+		},
+		"public-endpoint-params-custom-domains": { type: "string", array: true },
+		"public-endpoint-params-default-domain-enabled": { type: "boolean" },
+		"public-endpoint-params-enabled": { type: "boolean" },
+		"public-endpoint-params-mcp-description": { type: "string" },
+		"public-endpoint-params-mcp-disabled": { type: "boolean" },
+		"public-endpoint-params-rate-limit-period-ms": { type: "number" },
+		"public-endpoint-params-rate-limit-requests": { type: "number" },
+		"public-endpoint-params-rate-limit-technique": { type: "string" },
+		"public-endpoint-params-search-endpoint-disabled": { type: "boolean" },
+		reranking: { type: "boolean" },
+		"reranking-model": { type: "string" },
+		"retrieval-options-boost-by": { type: "string" },
+		"retrieval-options-keyword-match-mode": { type: "string" },
+		"rewrite-model": { type: "string" },
+		"rewrite-query": { type: "boolean" },
+		"score-threshold": { type: "number" },
+		"search-for-agents-hostname": { type: "string" },
+		"search-for-agents-zone-id": { type: "string" },
+		"search-for-agents-zone-name": { type: "string" },
+		source: { type: "string" },
+		"source-params-d1-query": { type: "string" },
+		"source-params-d1-template": { type: "string" },
+		"source-params-exclude-items": { type: "string", array: true },
+		"source-params-include-items": { type: "string", array: true },
+		"source-params-prefix": { type: "string" },
+		"source-params-r2-jurisdiction": { type: "string" },
+		"source-params-web-crawler-discover-options-depth": { type: "number" },
+		"source-params-web-crawler-discover-options-include-external-links": {
+			type: "boolean",
+		},
+		"source-params-web-crawler-discover-options-include-subdomains": {
+			type: "boolean",
+		},
+		"source-params-web-crawler-discover-options-limit": { type: "number" },
+		"source-params-web-crawler-discover-options-max-age": { type: "number" },
+		"source-params-web-crawler-discover-options-source": { type: "string" },
+		"source-params-web-crawler-parse-options-browser-rendering-wait-until": {
+			type: "string",
+		},
+		"source-params-web-crawler-parse-options-content-selector": {
+			type: "string",
+		},
+		"source-params-web-crawler-parse-options-include-headers": {
+			type: "string",
+		},
+		"source-params-web-crawler-parse-options-include-images": {
+			type: "boolean",
+		},
+		"source-params-web-crawler-parse-options-specific-sitemaps": {
+			type: "string",
+			array: true,
+		},
+		"source-params-web-crawler-parse-options-use-browser-rendering": {
+			type: "boolean",
+		},
+		"source-params-web-crawler-parse-type": { type: "string" },
+		"sync-interval": { type: "number" },
+		"token-id": { type: "string" },
+		type: { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 ai-search create <id>\n\nCreate a new AI Search instance with the given configuration. If type is omitted or null, a non-blank HTTP(S) source infers web-crawler and any other source infers r2; r2 sources must name an existing bucket. A missing or blank source without a type creates a managed upload-only instance."

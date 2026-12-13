@@ -8,11 +8,37 @@ import type { ArgClassification } from "#lib/telemetry/index.js";
 import type { Argv, CommandModule } from "yargs";
 import { createCommandClient } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"agg-interval": { type: "string" },
+		name: { type: "string", array: true },
+		"date-range": { type: "string", array: true },
+		"date-start": { type: "string", array: true },
+		"date-end": { type: "string", array: true },
+		asn: { type: "string", array: true },
+		location: { type: "string", array: true },
+		continent: { type: "string", array: true },
+		"cache-hit": { type: "string", array: true },
+		nodata: { type: "string", array: true },
+		protocol: { type: "string", array: true },
+		"query-type": { type: "string", array: true },
+		"response-code": { type: "string", array: true },
+		"response-ttl": { type: "string", array: true },
+		dnssec: { type: "string", array: true },
+		"dnssec-aware": { type: "string", array: true },
+		"dnssec-e2e": { type: "string", array: true },
+		"as-category": { type: "string", array: true },
+		"ip-version": { type: "string", array: true },
+		"matching-answer": { type: "string", array: true },
+		tld: { type: "string", array: true },
+		format: { type: "string" },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			"$0 radar dns timeseries\n\nRetrieves normalized query volume to the 1.1.1.1 DNS resolver over time."

@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, parseObjectArray } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -24,6 +25,25 @@ import {
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"destination-batch-max-bytes": { type: "number" },
+		"destination-batch-max-duration-s": { type: "number" },
+		"destination-batch-max-rows": { type: "number" },
+		"destination-compression-type": { type: "string" },
+		"destination-credentials-access-key-id": { type: "string" },
+		"destination-credentials-endpoint": { type: "string" },
+		"destination-credentials-secret-access-key": { type: "string" },
+		"destination-format": { type: "string" },
+		"destination-path-bucket": { type: "string" },
+		"destination-path-filename": { type: "string" },
+		"destination-path-filepath": { type: "string" },
+		"destination-path-prefix": { type: "string" },
+		"destination-type": { type: "string" },
+		name: { type: "string" },
+		source: { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 pipelines legacy-create\n\n[DEPRECATED] Create a new pipeline. Use the new /pipelines/v1/pipelines endpoint instead."

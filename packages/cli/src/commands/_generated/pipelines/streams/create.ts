@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, parseObjectArray } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -21,6 +22,23 @@ import { promptForRequiredField } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"format-decimal-encoding": { type: "string" },
+		"format-timestamp-format": { type: "string" },
+		"format-unstructured": { type: "boolean" },
+		"format-type": { type: "string" },
+		"format-compression": { type: "string" },
+		"format-row-group-bytes": { type: "number" },
+		"http-authentication": { type: "boolean" },
+		"http-cors-origins": { type: "string", array: true },
+		"http-enabled": { type: "boolean" },
+		name: { type: "string" },
+		"schema-fields": { type: "string" },
+		"schema-inferred": { type: "boolean" },
+		"worker-binding-enabled": { type: "boolean" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage("$0 pipelines streams create\n\nCreate a new Stream.")
 		.option("format-decimal-encoding", {

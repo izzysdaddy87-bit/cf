@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
@@ -20,6 +21,23 @@ import { promptForRequiredField } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		description: { type: "string" },
+		"forward-locally": { type: "boolean" },
+		"lan-1-lan-id": { type: "string" },
+		"lan-1-lan-name": { type: "string" },
+		"lan-1-port-ranges": { type: "string", array: true },
+		"lan-1-ports": { type: "string", array: true },
+		"lan-2-lan-id": { type: "string" },
+		"lan-2-lan-name": { type: "string" },
+		"lan-2-port-ranges": { type: "string", array: true },
+		"lan-2-ports": { type: "string", array: true },
+		name: { type: "string" },
+		protocols: { type: "string", array: true },
+		unidirectional: { type: "boolean" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 magic-transit sites acls create <site-id>\n\nCreates a new Site ACL."

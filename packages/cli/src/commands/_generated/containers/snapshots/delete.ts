@@ -12,6 +12,7 @@ import {
 	resolveAccountIdSilent,
 } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
@@ -19,6 +20,11 @@ import { confirmDelete } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		jurisdiction: { type: "string" },
+		"dry-run": { type: "boolean" },
+		force: { type: "boolean", alias: "f" },
+	});
 	return yargs
 		.usage(
 			"$0 containers snapshots delete <snapshot-id>\n\nDeletes a snapshot and its data from the managed registry it was saved in. Some snapshots can't be deleted while other snapshots are built on them, and no snapshot can be deleted while a container lazy loads it. A large snapshot may take longer than one request to delete. The request then answers 202 and the deletion continues on its own; repeating the request reports its progress and can speed it up. A 404 after a 202 means the deletion finished."

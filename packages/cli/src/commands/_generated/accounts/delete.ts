@@ -12,6 +12,7 @@ import {
 	resolveAccountIdSilent,
 } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
@@ -19,6 +20,10 @@ import { confirmDelete } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"dry-run": { type: "boolean" },
+		force: { type: "boolean", alias: "f" },
+	});
 	return yargs
 		.usage(
 			"$0 accounts delete\n\nDelete a specific account (only available for tenant admins at this time). This is a permanent operation that will delete any zones or other resources under the account"

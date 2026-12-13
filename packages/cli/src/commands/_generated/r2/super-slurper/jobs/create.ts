@@ -14,12 +14,34 @@ import {
 import { compactBody, parseBody } from "#lib/body-parser.js";
 import { validateBodyUnions } from "#lib/body-unions.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		overwrite: { type: "boolean" },
+		"source-bucket": { type: "string" },
+		"source-endpoint": { type: "string" },
+		"source-keys": { type: "string", array: true },
+		"source-path-prefix": { type: "string" },
+		"source-region": { type: "string" },
+		"source-secret-access-key-id": { type: "string" },
+		"source-secret-secret-access-key": { type: "string" },
+		"source-secret-client-email": { type: "string" },
+		"source-secret-private-key": { type: "string" },
+		"source-vendor": { type: "string" },
+		"source-jurisdiction": { type: "string" },
+		"target-bucket": { type: "string" },
+		"target-jurisdiction": { type: "string" },
+		"target-secret-access-key-id": { type: "string" },
+		"target-secret-secret-access-key": { type: "string" },
+		"target-vendor": { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 r2 super-slurper jobs create\n\nCreates a new R2 Super Slurper migration job to transfer objects from a source bucket (e.g. S3, GCS, R2) to R2."

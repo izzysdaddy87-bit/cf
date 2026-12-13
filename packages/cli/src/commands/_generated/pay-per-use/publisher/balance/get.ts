@@ -12,6 +12,7 @@ import {
 	resolveAccountIdSilent,
 } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -19,6 +20,12 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		billable: { type: "boolean" },
+		"per-page": { type: "number" },
+		cursor: { type: "string" },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			"$0 pay-per-use publisher balance get\n\nReturns accumulated earnings from closed UTC months, incoming earnings from the current month, newest-first complete UTC-month statements, and the payouts linked to the current statement page. billable defaults to true; false selects the non-billable test flow. Incoming earnings trail usage statistics because daily billing processes aggregates only after a 24-hour safety window. At the start of a month the previous month's earnings are already accumulated, including before the next payout run. Statements appear only after the billing checkpoint passes the end of their month."

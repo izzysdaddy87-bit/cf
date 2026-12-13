@@ -17,6 +17,7 @@ import {
 	parseBody,
 } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -24,6 +25,25 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		description: { type: "string" },
+		"public-endpoint-params-authorized-hosts": { type: "string", array: true },
+		"public-endpoint-params-chat-completions-endpoint-disabled": {
+			type: "boolean",
+		},
+		"public-endpoint-params-custom-domains": { type: "string", array: true },
+		"public-endpoint-params-default-domain-enabled": { type: "boolean" },
+		"public-endpoint-params-enabled": { type: "boolean" },
+		"public-endpoint-params-instances-allowed": { type: "string", array: true },
+		"public-endpoint-params-mcp-description": { type: "string" },
+		"public-endpoint-params-mcp-disabled": { type: "boolean" },
+		"public-endpoint-params-rate-limit-period-ms": { type: "number" },
+		"public-endpoint-params-rate-limit-requests": { type: "number" },
+		"public-endpoint-params-rate-limit-technique": { type: "string" },
+		"public-endpoint-params-search-endpoint-disabled": { type: "boolean" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 ai-search namespace create <namespace>\n\nCreate a namespace for organizing AI Search instances."

@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, parseObjectArray } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -24,6 +25,33 @@ import {
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"configuration-authorized-keys": { type: "string" },
+		"configuration-command": { type: "string", array: true },
+		"configuration-entrypoint": { type: "string", array: true },
+		"configuration-environment-variables": { type: "string" },
+		"configuration-image": { type: "string" },
+		"configuration-instance-type": { type: "string" },
+		"configuration-observability-logs-enabled": { type: "boolean" },
+		"configuration-disk-size-mb": { type: "number" },
+		"configuration-memory-mib": { type: "number" },
+		"configuration-vcpu": { type: "number" },
+		"configuration-wrangler-ssh-enabled": { type: "boolean" },
+		"configuration-wrangler-ssh-port": { type: "number" },
+		"constraints-jurisdiction": { type: "string" },
+		"constraints-regions": { type: "string", array: true },
+		"durable-objects-namespace-id": { type: "string" },
+		"durable-objects-class-name": { type: "string" },
+		"durable-objects-script-name": { type: "string" },
+		instances: { type: "number" },
+		"max-instances": { type: "number" },
+		name: { type: "string" },
+		"observability-logs-enabled": { type: "boolean" },
+		"rollout-active-grace-period": { type: "number" },
+		"scheduling-policy": { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			'$0 containers applications create\n\nCreate a Containers application. Use `scheduling_policy: "default"` for a scheduler-backed application. The Containers scheduler maintains the requested instance count and manages deployment configuration, placement, scaling, versions, and rollouts. Use `scheduling_policy: "durable_object"` for a Durable Object-managed application. Each Durable Object creates and manages the lifecycle of its container instance. Supply `name`, `scheduling_policy`, and `durable_objects`, with optional `configuration` and optional top-level `observability` settings. Deployment configuration, scaling, constraints, versions, and rollouts do not apply.'

@@ -7,12 +7,49 @@ import type { ArgClassification } from "#lib/telemetry/index.js";
 import type { Argv, CommandModule } from "yargs";
 import { createCommandClient, getZoneId } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { fetchRawBytes, writeRawOutput } from "#lib/raw-fetch.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"include-generated-records": { type: "boolean" },
+		name: { type: "string" },
+		"name-exact": { type: "string" },
+		"name-contains": { type: "string" },
+		"name-startswith": { type: "string" },
+		"name-endswith": { type: "string" },
+		type: { type: "string" },
+		content: { type: "string" },
+		"content-exact": { type: "string" },
+		"content-contains": { type: "string" },
+		"content-startswith": { type: "string" },
+		"content-endswith": { type: "string" },
+		proxied: { type: "boolean" },
+		match: { type: "string" },
+		comment: { type: "string" },
+		"comment-present": { type: "string" },
+		"comment-absent": { type: "string" },
+		"comment-exact": { type: "string" },
+		"comment-contains": { type: "string" },
+		"comment-startswith": { type: "string" },
+		"comment-endswith": { type: "string" },
+		tag: { type: "string" },
+		"tag-present": { type: "string" },
+		"tag-absent": { type: "string" },
+		"tag-exact": { type: "string" },
+		"tag-contains": { type: "string" },
+		"tag-startswith": { type: "string" },
+		"tag-endswith": { type: "string" },
+		search: { type: "string" },
+		"tag-match": { type: "string" },
+		"include-shadow-metadata": { type: "boolean" },
+		"shadowed-by-name": { type: "string" },
+		"shadowing-name": { type: "string" },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			'$0 dns records export\n\nExport your [BIND config](https://en.wikipedia.org/wiki/Zone_file "Zone file") through this endpoint. Use the same record filters as the List DNS Records endpoint to export only matching stored records. By default, the SOA record (stored or generated) and assigned apex NS records, where applicable, are included regardless of filters. Secondary zones must have a stored SOA record to export in this mode. Set `include_generated_records=false` to export only matching stored records, without adding the SOA/nameserver section or requiring secondary zones to have an SOA record. Matching stored SOA and NS records are still exported. This may produce a partial zone rather than a complete zone. Workers-managed records are never exported. The export returns at most 5,000,000 matching stored records, in addition to any automatically included SOA and assigned apex NS records. It is not paginated and does not support `page`, `per_page`, `order`, `direction`, `cursor`, or `prev_cursor`. `include_shadow_metadata=true` is required when using `shadowed_by_name`; it does not add shadow metadata to the BIND output. See [the documentation](https://developers.cloudflare.com/dns/manage-dns-records/how-to/import-and-export/ "Import and export records") for more information.'

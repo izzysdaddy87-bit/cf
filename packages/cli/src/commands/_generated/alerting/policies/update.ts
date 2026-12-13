@@ -13,12 +13,90 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, parseObjectArray } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"alert-interval": { type: "string" },
+		"alert-type": { type: "string" },
+		description: { type: "string" },
+		enabled: { type: "boolean" },
+		"filters-actions": { type: "string", array: true },
+		"filters-affected-asns": { type: "string", array: true },
+		"filters-affected-components": { type: "string", array: true },
+		"filters-affected-locations": { type: "string", array: true },
+		"filters-airport-code": { type: "string", array: true },
+		"filters-alert-trigger-preferences": { type: "string", array: true },
+		"filters-alert-trigger-preferences-long-window": {
+			type: "string",
+			array: true,
+		},
+		"filters-alert-trigger-preferences-minimum-threshold": {
+			type: "string",
+			array: true,
+		},
+		"filters-alert-trigger-preferences-operator": {
+			type: "string",
+			array: true,
+		},
+		"filters-alert-trigger-preferences-short-window": {
+			type: "string",
+			array: true,
+		},
+		"filters-alert-trigger-preferences-value": { type: "string", array: true },
+		"filters-check-id": { type: "string", array: true },
+		"filters-enabled": { type: "string", array: true },
+		"filters-environment": { type: "string", array: true },
+		"filters-event": { type: "string", array: true },
+		"filters-event-source": { type: "string", array: true },
+		"filters-event-type": { type: "string", array: true },
+		"filters-execution-interval": { type: "string", array: true },
+		"filters-group-by": { type: "string", array: true },
+		"filters-health-check-id": { type: "string", array: true },
+		"filters-incident-impact": { type: "string", array: true },
+		"filters-input-id": { type: "string", array: true },
+		"filters-insight-class": { type: "string", array: true },
+		"filters-limit": { type: "string", array: true },
+		"filters-logo-tag": { type: "string", array: true },
+		"filters-megabits-per-second": { type: "string", array: true },
+		"filters-new-health": { type: "string", array: true },
+		"filters-new-status": { type: "string", array: true },
+		"filters-packets-per-second": { type: "string", array: true },
+		"filters-pool-id": { type: "string", array: true },
+		"filters-pop-names": { type: "string", array: true },
+		"filters-product": { type: "string", array: true },
+		"filters-project-id": { type: "string", array: true },
+		"filters-protocol": { type: "string", array: true },
+		"filters-query-id": { type: "string", array: true },
+		"filters-query-tag": { type: "string", array: true },
+		"filters-requests-per-second": { type: "string", array: true },
+		"filters-selectors": { type: "string", array: true },
+		"filters-services": { type: "string", array: true },
+		"filters-slo": { type: "string", array: true },
+		"filters-source": { type: "string", array: true },
+		"filters-status": { type: "string", array: true },
+		"filters-target-hostname": { type: "string", array: true },
+		"filters-target-ip": { type: "string", array: true },
+		"filters-target-zone-name": { type: "string", array: true },
+		"filters-token-id": { type: "string", array: true },
+		"filters-total-spend-dollars": { type: "string", array: true },
+		"filters-traffic-exclusions": { type: "string", array: true },
+		"filters-tunnel-id": { type: "string", array: true },
+		"filters-tunnel-name": { type: "string", array: true },
+		"filters-type": { type: "string", array: true },
+		"filters-where": { type: "string", array: true },
+		"filters-zones": { type: "string", array: true },
+		"mechanisms-email": { type: "string" },
+		"mechanisms-pagerduty": { type: "string" },
+		"mechanisms-webhooks": { type: "string" },
+		name: { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 alerting policies update <policy-id>\n\nUpdate a Notification policy."

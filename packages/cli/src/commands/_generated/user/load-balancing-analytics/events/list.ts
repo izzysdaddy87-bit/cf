@@ -8,11 +8,22 @@ import type { ArgClassification } from "#lib/telemetry/index.js";
 import type { Argv, CommandModule } from "yargs";
 import { createCommandClient } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		until: { type: "string" },
+		"pool-name": { type: "string" },
+		"origin-healthy": { type: "boolean" },
+		"pool-id": { type: "string" },
+		since: { type: "string" },
+		"origin-name": { type: "string" },
+		"pool-healthy": { type: "boolean" },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			"$0 user load-balancing-analytics events list\n\nList origin health changes."

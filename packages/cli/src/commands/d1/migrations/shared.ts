@@ -22,7 +22,7 @@ import type { Cloudflare } from "#lib/auth.js";
 import type { MigrationsConfig } from "./bookkeeping.js";
 import type { Argv } from "yargs";
 import { createCommandClient, getAccountId } from "#lib/auth.js";
-import { markFilePathOptions } from "#lib/file-options.js";
+import { withFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { withProgress } from "#lib/progress.js";
 import { isId } from "#lib/resolve.js";
@@ -36,25 +36,29 @@ import rawD1 from "#operations/d1/raw.js";
  * caller before this runs survives into `InferArgs`.
  */
 export function migrationsFileOptions<T>(yargs: Argv<T>) {
-	markFilePathOptions(yargs, "dir");
-	return yargs
-		.option("dir", {
+	return withFileOptions(
+		yargs.option("dir", {
 			type: "string",
 			description: `Directory containing migration files (default: ${DEFAULT_MIGRATIONS_DIR})`,
-		})
-		.option("pattern", {
-			type: "string",
-			description:
-				'Glob for discovering migration files under --dir. Defaults to "<dir>/*.sql"; Drizzle\'s nested layout uses "<dir>/*/migration.sql"',
-		});
+		}),
+		{
+			pattern: {
+				type: "string",
+				description:
+					'Glob for discovering migration files under --dir. Defaults to "<dir>/*.sql"; Drizzle\'s nested layout uses "<dir>/*/migration.sql"',
+			},
+		}
+	);
 }
 
 /** `--table` — only the subcommands that talk to the database need it. */
 export function migrationsTableOption<T>(yargs: Argv<T>) {
-	return migrationsFileOptions(yargs).option("table", {
-		type: "string",
-		description: "Table recording applied migrations",
-		default: DEFAULT_MIGRATIONS_TABLE,
+	return withFileOptions(migrationsFileOptions(yargs), {
+		table: {
+			type: "string",
+			description: "Table recording applied migrations",
+			default: DEFAULT_MIGRATIONS_TABLE,
+		},
 	});
 }
 

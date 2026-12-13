@@ -14,12 +14,41 @@ import {
 	parseObjectArray,
 } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		errors: { type: "string" },
+		messages: { type: "string" },
+		"result-address": { type: "string" },
+		"result-check-regions": { type: "string", array: true },
+		"result-consecutive-fails": { type: "number" },
+		"result-consecutive-successes": { type: "number" },
+		"result-description": { type: "string" },
+		"result-http-config-allow-insecure": { type: "boolean" },
+		"result-http-config-expected-body": { type: "string" },
+		"result-http-config-expected-codes": { type: "string", array: true },
+		"result-http-config-follow-redirects": { type: "boolean" },
+		"result-http-config-header": { type: "string" },
+		"result-http-config-method": { type: "string" },
+		"result-http-config-path": { type: "string" },
+		"result-http-config-port": { type: "number" },
+		"result-interval": { type: "number" },
+		"result-name": { type: "string" },
+		"result-retries": { type: "number" },
+		"result-suspended": { type: "boolean" },
+		"result-tcp-config-method": { type: "string" },
+		"result-tcp-config-port": { type: "number" },
+		"result-timeout": { type: "number" },
+		"result-type": { type: "string" },
+		success: { type: "boolean" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 smart-shield health-checks update <healthcheck-id>\n\nUpdate a configured health check."

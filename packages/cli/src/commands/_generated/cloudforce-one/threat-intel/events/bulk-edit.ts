@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, parseJsonMap } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
@@ -20,6 +21,26 @@ import { promptForRequiredField } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"dataset-id": { type: "string" },
+		"event-ids": { type: "string", array: true },
+		"updates-attacker": { type: "string" },
+		"updates-attacker-country": { type: "string" },
+		"updates-category": { type: "string" },
+		"updates-created-at": { type: "string" },
+		"updates-event": { type: "string" },
+		"updates-indicator": { type: "string" },
+		"updates-indicator-type": { type: "string" },
+		"updates-insight": { type: "string" },
+		"updates-raw-data": { type: "string" },
+		"updates-raw-source": { type: "string" },
+		"updates-raw-tlp": { type: "string" },
+		"updates-target-country": { type: "string" },
+		"updates-target-industry": { type: "string" },
+		"updates-tlp": { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 cloudforce-one threat-intel events bulk-edit\n\nApplies the same field values to up to 100 events in one dataset. The `date` field can't be changed in bulk."

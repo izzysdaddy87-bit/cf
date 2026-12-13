@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, parseJsonMap } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -24,6 +25,87 @@ import {
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"preset-config-livestream-viewer-qualities": {
+			type: "string",
+			array: true,
+		},
+		"preset-config-max-screenshare-count": { type: "number" },
+		"preset-config-max-video-streams-desktop": { type: "number" },
+		"preset-config-max-video-streams-mobile": { type: "number" },
+		"preset-config-media-audio-enable-high-bitrate": { type: "boolean" },
+		"preset-config-media-audio-enable-stereo": { type: "boolean" },
+		"preset-config-media-screenshare-frame-rate": { type: "number" },
+		"preset-config-media-screenshare-quality": { type: "string" },
+		"preset-config-media-video-frame-rate": { type: "number" },
+		"preset-config-media-video-quality": { type: "string" },
+		"preset-config-media-video-simulcast": { type: "boolean" },
+		"preset-config-view-type": { type: "string" },
+		name: { type: "string" },
+		"permissions-accept-stage-requests": { type: "boolean" },
+		"permissions-accept-waiting-requests": { type: "boolean" },
+		"permissions-can-accept-production-requests": { type: "boolean" },
+		"permissions-can-change-participant-permissions": { type: "boolean" },
+		"permissions-can-edit-display-name": { type: "boolean" },
+		"permissions-can-edit-meeting-title": { type: "boolean" },
+		"permissions-can-livestream": { type: "boolean" },
+		"permissions-can-record": { type: "boolean" },
+		"permissions-can-spotlight": { type: "boolean" },
+		"permissions-chat-private-can-receive": { type: "boolean" },
+		"permissions-chat-private-can-send": { type: "boolean" },
+		"permissions-chat-private-files": { type: "boolean" },
+		"permissions-chat-private-text": { type: "boolean" },
+		"permissions-chat-public-can-send": { type: "boolean" },
+		"permissions-chat-public-files": { type: "boolean" },
+		"permissions-chat-public-text": { type: "boolean" },
+		"permissions-connected-meetings-can-alter-connected-meetings": {
+			type: "boolean",
+		},
+		"permissions-connected-meetings-can-switch-connected-meetings": {
+			type: "boolean",
+		},
+		"permissions-connected-meetings-can-switch-to-parent-meeting": {
+			type: "boolean",
+		},
+		"permissions-disable-participant-audio": { type: "boolean" },
+		"permissions-disable-participant-screensharing": { type: "boolean" },
+		"permissions-disable-participant-video": { type: "boolean" },
+		"permissions-hidden-participant": { type: "boolean" },
+		"permissions-is-recorder": { type: "boolean" },
+		"permissions-kick-participant": { type: "boolean" },
+		"permissions-media-audio-can-produce": { type: "string" },
+		"permissions-media-screenshare-can-produce": { type: "string" },
+		"permissions-media-video-can-produce": { type: "string" },
+		"permissions-pin-participant": { type: "boolean" },
+		"permissions-plugins-can-close": { type: "boolean" },
+		"permissions-plugins-can-edit-config": { type: "boolean" },
+		"permissions-plugins-can-start": { type: "boolean" },
+		"permissions-plugins-config": { type: "string" },
+		"permissions-polls-can-create": { type: "boolean" },
+		"permissions-polls-can-view": { type: "boolean" },
+		"permissions-polls-can-vote": { type: "boolean" },
+		"permissions-recorder-type": { type: "string" },
+		"permissions-show-participant-list": { type: "boolean" },
+		"permissions-stage-access": { type: "string" },
+		"permissions-stage-enabled": { type: "boolean" },
+		"permissions-transcription-enabled": { type: "boolean" },
+		"permissions-waiting-room-type": { type: "string" },
+		"ui-design-tokens-border-radius": { type: "string" },
+		"ui-design-tokens-border-width": { type: "string" },
+		"ui-design-tokens-colors-danger": { type: "string" },
+		"ui-design-tokens-colors-success": { type: "string" },
+		"ui-design-tokens-colors-text": { type: "string" },
+		"ui-design-tokens-colors-text-on-brand": { type: "string" },
+		"ui-design-tokens-colors-video-bg": { type: "string" },
+		"ui-design-tokens-colors-warning": { type: "string" },
+		"ui-design-tokens-font-family": { type: "string" },
+		"ui-design-tokens-google-font": { type: "string" },
+		"ui-design-tokens-logo": { type: "string" },
+		"ui-design-tokens-spacing-base": { type: "number" },
+		"ui-design-tokens-theme": { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 realtime kit presets create <app-id>\n\nCreates a preset belonging to the current App"

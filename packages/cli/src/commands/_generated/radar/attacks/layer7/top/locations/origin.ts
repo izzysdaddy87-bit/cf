@@ -8,12 +8,29 @@ import type { ArgClassification } from "#lib/telemetry/index.js";
 import type { Argv, CommandModule } from "yargs";
 import { createCommandClient } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		limit: { type: "number" },
+		name: { type: "string", array: true },
+		"date-range": { type: "string", array: true },
+		"date-start": { type: "string", array: true },
+		"date-end": { type: "string", array: true },
+		asn: { type: "string", array: true },
+		continent: { type: "string", array: true },
+		"ip-version": { type: "string", array: true },
+		"http-version": { type: "string", array: true },
+		"http-method": { type: "string", array: true },
+		"mitigation-product": { type: "string", array: true },
+		"as-category": { type: "string", array: true },
+		format: { type: "string" },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			"$0 radar attacks layer7 top locations origin\n\nRetrieves the top origin locations of layer 7 attacks. Values are percentages of the total layer 7 attacks, with the origin location determined by the client IP address."

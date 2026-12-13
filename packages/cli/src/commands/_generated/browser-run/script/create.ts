@@ -12,6 +12,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, setNestedValue } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -21,6 +22,18 @@ import { fetchRawBytes, writeRawOutput } from "#lib/raw-fetch.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"keep-alive": { type: "number" },
+		lab: { type: "boolean" },
+		recording: { type: "boolean" },
+		browser: { type: "string" },
+		code: { type: "string" },
+		library: { type: "string" },
+		timeout: { type: "number" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+		text: { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			"$0 browser-run script create\n\nAcquires a browser session and runs the provided code in it. The session stays open for reuse; close it with `DELETE /devtools/browser/:sessionId` or `browser.close()`, otherwise it ends at the idle timeout."

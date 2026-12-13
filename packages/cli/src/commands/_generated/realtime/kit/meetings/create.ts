@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -20,6 +21,38 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"ai-config-summarization-summary-type": { type: "string" },
+		"ai-config-summarization-text-format": { type: "string" },
+		"ai-config-summarization-word-limit": { type: "number" },
+		"ai-config-transcription-keywords": { type: "string", array: true },
+		"ai-config-transcription-language": { type: "string" },
+		"ai-config-transcription-profanity-filter": { type: "boolean" },
+		"enable-sip": { type: "boolean" },
+		"live-stream-on-start": { type: "boolean" },
+		"persist-chat": { type: "boolean" },
+		"record-on-start": { type: "boolean" },
+		"recording-config-audio-config-channel": { type: "string" },
+		"recording-config-audio-config-codec": { type: "string" },
+		"recording-config-audio-config-export-file": { type: "boolean" },
+		"recording-config-file-name-prefix": { type: "string" },
+		"recording-config-live-streaming-config-rtmp-url": { type: "string" },
+		"recording-config-max-seconds": { type: "number" },
+		"recording-config-realtimekit-bucket-config-enabled": { type: "boolean" },
+		"recording-config-storage-config-type": { type: "string" },
+		"recording-config-video-config-codec": { type: "string" },
+		"recording-config-video-config-export-file": { type: "boolean" },
+		"recording-config-video-config-height": { type: "number" },
+		"recording-config-video-config-watermark-position": { type: "string" },
+		"recording-config-video-config-watermark-url": { type: "string" },
+		"recording-config-video-config-width": { type: "number" },
+		"session-keep-alive-time-in-secs": { type: "number" },
+		"summarize-on-end": { type: "boolean" },
+		title: { type: "string" },
+		"transcribe-on-end": { type: "boolean" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 realtime kit meetings create <app-id>\n\nCreate a meeting for the given App ID."

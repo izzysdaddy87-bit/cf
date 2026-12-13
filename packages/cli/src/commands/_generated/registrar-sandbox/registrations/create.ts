@@ -18,6 +18,7 @@ import {
 	setNestedValue,
 } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -26,6 +27,37 @@ import { promptForRequiredField } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		prefer: { type: "string" },
+		acknowledgements: { type: "string" },
+		"auto-renew": { type: "boolean" },
+		"contact-extensions": { type: "string" },
+		"contacts-administrator-email": { type: "string" },
+		"contacts-administrator-fax": { type: "string" },
+		"contacts-administrator-phone": { type: "string" },
+		"contacts-administrator-postal-info-name": { type: "string" },
+		"contacts-administrator-postal-info-organization": { type: "string" },
+		"contacts-billing-email": { type: "string" },
+		"contacts-billing-fax": { type: "string" },
+		"contacts-billing-phone": { type: "string" },
+		"contacts-billing-postal-info-name": { type: "string" },
+		"contacts-billing-postal-info-organization": { type: "string" },
+		"contacts-registrant-email": { type: "string" },
+		"contacts-registrant-fax": { type: "string" },
+		"contacts-registrant-phone": { type: "string" },
+		"contacts-registrant-postal-info-name": { type: "string" },
+		"contacts-registrant-postal-info-organization": { type: "string" },
+		"contacts-technical-email": { type: "string" },
+		"contacts-technical-fax": { type: "string" },
+		"contacts-technical-phone": { type: "string" },
+		"contacts-technical-postal-info-name": { type: "string" },
+		"contacts-technical-postal-info-organization": { type: "string" },
+		"domain-name": { type: "string" },
+		"privacy-mode": { type: "string" },
+		years: { type: "number" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 registrar-sandbox registrations create\n\nStarts a domain registration workflow. ### Prerequisites - The account must not already be at the maximum supported domain limit. A single account may own up to 500 domains in total across registrations created through either the dashboard or this API. - The domain must be on a supported extension for programmatic registration. - Use `POST /domain-check` immediately before calling this endpoint to confirm real-time availability and pricing. ### Defaults - `years`: defaults to the extension's minimum registration period (1 year for most extensions, but varies — for example, `.ai` (if supported) requires a minimum of 2 years). - `auto_renew`: defaults to `false`. Setting it to `true` is an explicit opt-in authorizing Cloudflare to charge the account's default payment method up to 30 days before domain expiry to renew the registration. Renewal pricing may change over time based on registry pricing. - `privacy_mode`: defaults to `redaction`. ### Premium domains Premium domain registration is not currently supported by this API. If `POST /domain-check` returns `tier: premium`, do not call this endpoint for that domain. ### Response behavior By default, the server holds the connection for a bounded, server-defined amount of time while the registration completes. Most registrations finish within this window and return `201 Created` with a completed workflow status. If the registration is still processing after this synchronous wait window, the server returns `202 Accepted`. Poll the URL in `links.self` to track progress. To skip the wait and receive an immediate `202`, send `Prefer: respond-async`."

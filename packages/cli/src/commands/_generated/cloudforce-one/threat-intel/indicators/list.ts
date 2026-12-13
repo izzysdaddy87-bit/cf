@@ -12,6 +12,7 @@ import {
 	resolveAccountIdSilent,
 } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -19,6 +20,26 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"dataset-ids": { type: "string", array: true },
+		page: { type: "number" },
+		"page-size": { type: "number" },
+		search: { type: "string", array: true },
+		name: { type: "string" },
+		"indicator-type": { type: "string" },
+		"related-events": { type: "string", array: true },
+		tags: { type: "string", array: true },
+		"tag-search": { type: "string", array: true },
+		"created-after": { type: "string" },
+		"created-before": { type: "string" },
+		"related-events-limit": { type: "number" },
+		"include-tags": { type: "boolean" },
+		"include-total-count": { type: "boolean" },
+		format: { type: "string" },
+		cache: { type: "string" },
+		cursor: { type: "string" },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			"$0 cloudforce-one threat-intel indicators list\n\nLists indicators across datasets, newest first. `datasetIds` accepts dataset UUIDs or one scope value used alone: `all` (or `*`) and `operational` select the intelligence datasets you can read, and `analytics` selects the analytics datasets you can read. Without `datasetIds`, the default dataset is used."

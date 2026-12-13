@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, setNestedValue } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
@@ -20,6 +21,14 @@ import { confirmDelete } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"bucket-name": { type: "string" },
+		"cf-r2-jurisdiction": { type: "string" },
+		"rule-ids": { type: "string", array: true },
+		"dry-run": { type: "boolean" },
+		force: { type: "boolean", alias: "f" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 r2 buckets event-notifications delete <queue-id>\n\nDeletes the specified event notification rules for an R2 bucket and Cloudflare Queue. Provide ruleIds in the request body to select rules. If no body is provided, all rules for that bucket and queue are deleted."

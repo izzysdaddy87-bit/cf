@@ -12,6 +12,7 @@ import {
 	resolveAccountIdSilent,
 } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -19,6 +20,21 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		status: { type: "string" },
+		kind: { type: "string" },
+		"target-type": { type: "string" },
+		"resource-types": { type: "string", array: true },
+		order: { type: "string" },
+		direction: { type: "string" },
+		page: { type: "number" },
+		"per-page": { type: "number" },
+		"include-resources": { type: "boolean" },
+		"include-recipient-counts": { type: "boolean" },
+		"include-tags-from": { type: "string" },
+		tag: { type: "string", array: true },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage("$0 resource-sharing list\n\nLists all account shares.")
 		.option("status", {

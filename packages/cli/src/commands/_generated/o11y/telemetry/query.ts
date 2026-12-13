@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, parseObjectArray } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -21,6 +22,36 @@ import { promptForRequiredField } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		chart: { type: "boolean" },
+		"chart-type": { type: "string" },
+		compare: { type: "boolean" },
+		"distribution-scale": { type: "string" },
+		preview: { type: "boolean" },
+		granularity: { type: "number" },
+		"ignore-series": { type: "boolean" },
+		limit: { type: "number" },
+		offset: { type: "string" },
+		"offset-by": { type: "number" },
+		"offset-direction": { type: "string" },
+		"parameters-calculations": { type: "string" },
+		"parameters-datasets": { type: "string", array: true },
+		"parameters-filter-combination": { type: "string" },
+		"parameters-filters": { type: "string" },
+		"parameters-group-bys": { type: "string" },
+		"parameters-havings": { type: "string" },
+		"parameters-limit": { type: "number" },
+		"parameters-needle-is-regex": { type: "boolean" },
+		"parameters-needle-match-case": { type: "boolean" },
+		"parameters-order-by-order": { type: "string" },
+		"parameters-order-by-value": { type: "string" },
+		"query-id": { type: "string" },
+		"timeframe-from": { type: "number" },
+		"timeframe-to": { type: "number" },
+		view: { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage("$0 o11y telemetry query\n\nRun a temporary or saved query.")
 		.option("chart", {

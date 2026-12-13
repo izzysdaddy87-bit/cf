@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -21,6 +22,17 @@ import { promptForRequiredField } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		description: { type: "string" },
+		nexthop: { type: "string" },
+		prefix: { type: "string" },
+		priority: { type: "number" },
+		"scope-colo-names": { type: "string", array: true },
+		"scope-colo-regions": { type: "string", array: true },
+		weight: { type: "number" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 magic-transit routes update <route-id>\n\nUpdate a specific Magic static route. Use `?validate_only=true` as an optional query parameter to run validation only without persisting changes."

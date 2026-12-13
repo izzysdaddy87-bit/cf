@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, parseObjectArray } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -24,6 +25,60 @@ import {
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		description: { type: "string" },
+		expiration: { type: "string" },
+		"input-exists": { type: "boolean" },
+		"input-operating-system": { type: "string" },
+		"input-path": { type: "string" },
+		"input-sha256": { type: "string" },
+		"input-thumbprint": { type: "string" },
+		"input-id": { type: "string" },
+		"input-domain": { type: "string" },
+		"input-operator": { type: "string" },
+		"input-os-distro-name": { type: "string" },
+		"input-os-distro-revision": { type: "string" },
+		"input-os-version-extra": { type: "string" },
+		"input-version": { type: "string" },
+		"input-enabled": { type: "boolean" },
+		"input-check-disks": { type: "string", array: true },
+		"input-require-all": { type: "boolean" },
+		"input-certificate-id": { type: "string" },
+		"input-cn": { type: "string" },
+		"input-check-private-key": { type: "boolean" },
+		"input-extended-key-usage": { type: "string", array: true },
+		"input-locations-paths": { type: "string", array: true },
+		"input-locations-trust-stores": { type: "string", array: true },
+		"input-subject-alternative-names": { type: "string", array: true },
+		"input-update-window-days": { type: "number" },
+		"input-compliance-status": { type: "string" },
+		"input-connection-id": { type: "string" },
+		"input-last-seen": { type: "string" },
+		"input-os": { type: "string" },
+		"input-overall": { type: "string" },
+		"input-sensor-config": { type: "string" },
+		"input-state": { type: "string" },
+		"input-version-operator": { type: "string" },
+		"input-auth-state": { type: "string", array: true },
+		"input-count-operator": { type: "string" },
+		"input-issue-count": { type: "string" },
+		"input-eid-last-seen": { type: "string" },
+		"input-risk-level": { type: "string" },
+		"input-score-operator": { type: "string" },
+		"input-total-score": { type: "number" },
+		"input-active-threats": { type: "number" },
+		"input-infected": { type: "boolean" },
+		"input-is-active": { type: "boolean" },
+		"input-network-status": { type: "string" },
+		"input-operational-state": { type: "string" },
+		"input-score": { type: "number" },
+		match: { type: "string" },
+		name: { type: "string" },
+		schedule: { type: "string" },
+		type: { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 zero-trust devices posture rules update <rule-id>\n\nUpdates a device posture rule."

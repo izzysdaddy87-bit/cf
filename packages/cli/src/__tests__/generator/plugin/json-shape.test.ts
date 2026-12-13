@@ -3,6 +3,7 @@ import { Script } from "node:vm";
 import { describe, expect, it } from "vite-plus/test";
 import yargs, { type CommandModule } from "yargs";
 import { jsonShape } from "../../../../generator/plugin/json-shape.js";
+import { registerFileOptions } from "../../../lib/file-options.js";
 import { generateFiles } from "../../helpers/cli-plugin.js";
 import type { CommandMeta } from "../../../lib/command-meta.js";
 import type { ObjectType, Type } from "@cloudflare/forge/plugin";
@@ -122,7 +123,9 @@ describe("JSON parameter shapes", () => {
 	const source = stripTypeScriptTypes(files.get("things/create.ts") ?? "")
 		.replace(/^import[\s\S]*?;\n/gm, "")
 		.replace("export default command;", "command;");
-	const command = new Script(source).runInNewContext() as CommandModule;
+	const command = new Script(source).runInNewContext({
+		registerFileOptions,
+	}) as CommandModule;
 
 	it("shows the same first-level wire shape in help, command metadata, and cf schema", async () => {
 		const description =

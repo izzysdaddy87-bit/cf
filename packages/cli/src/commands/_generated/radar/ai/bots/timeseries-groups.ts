@@ -8,12 +8,34 @@ import type { ArgClassification } from "#lib/telemetry/index.js";
 import type { Argv, CommandModule } from "yargs";
 import { createCommandClient } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"agg-interval": { type: "string" },
+		name: { type: "string", array: true },
+		"date-range": { type: "string", array: true },
+		"date-start": { type: "string", array: true },
+		"date-end": { type: "string", array: true },
+		asn: { type: "string", array: true },
+		location: { type: "string", array: true },
+		continent: { type: "string", array: true },
+		"crawl-purpose": { type: "string", array: true },
+		"user-agent": { type: "string", array: true },
+		industry: { type: "string", array: true },
+		vertical: { type: "string", array: true },
+		"content-type": { type: "string", array: true },
+		"response-status": { type: "string", array: true },
+		"response-status-category": { type: "string", array: true },
+		"limit-per-group": { type: "number" },
+		normalization: { type: "string" },
+		format: { type: "string" },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			"$0 radar ai bots timeseries-groups <dimension>\n\nRetrieves the distribution of HTTP requests from AI bots, grouped by the specified dimension over time."

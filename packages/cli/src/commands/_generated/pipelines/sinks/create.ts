@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, parseObjectArray } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -24,6 +25,36 @@ import {
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"sink-config-account-id": { type: "string" },
+		"sink-config-bucket": { type: "string" },
+		"sink-config-credentials-access-key-id": { type: "string" },
+		"sink-config-credentials-secret-access-key": { type: "string" },
+		"sink-config-file-naming-prefix": { type: "string" },
+		"sink-config-file-naming-strategy": { type: "string" },
+		"sink-config-file-naming-suffix": { type: "string" },
+		"sink-config-jurisdiction": { type: "string" },
+		"sink-config-partitioning-time-pattern": { type: "string" },
+		"sink-config-path": { type: "string" },
+		"sink-config-rolling-policy-file-size-bytes": { type: "number" },
+		"sink-config-rolling-policy-inactivity-seconds": { type: "number" },
+		"sink-config-rolling-policy-interval-seconds": { type: "number" },
+		"sink-config-namespace": { type: "string" },
+		"sink-config-table-name": { type: "string" },
+		"sink-config-token": { type: "string" },
+		"format-decimal-encoding": { type: "string" },
+		"format-timestamp-format": { type: "string" },
+		"format-unstructured": { type: "boolean" },
+		"format-compression": { type: "string" },
+		"format-type": { type: "string" },
+		"format-row-group-bytes": { type: "number" },
+		name: { type: "string" },
+		"schema-fields": { type: "string" },
+		"schema-inferred": { type: "boolean" },
+		type: { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage("$0 pipelines sinks create\n\nCreate a new Sink.")
 		.option("sink-config-account-id", {

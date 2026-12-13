@@ -18,6 +18,7 @@ import {
 	setNestedValue,
 } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -25,6 +26,65 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		authentication: { type: "boolean" },
+		"byok-only": { type: "boolean" },
+		"cache-invalidate-on-update": { type: "boolean" },
+		"cache-ttl": { type: "number" },
+		"collect-logs": { type: "boolean" },
+		"guardrails-prompt-p1": { type: "string" },
+		"guardrails-prompt-s1": { type: "string" },
+		"guardrails-prompt-s10": { type: "string" },
+		"guardrails-prompt-s11": { type: "string" },
+		"guardrails-prompt-s12": { type: "string" },
+		"guardrails-prompt-s13": { type: "string" },
+		"guardrails-prompt-s14": { type: "string" },
+		"guardrails-prompt-s2": { type: "string" },
+		"guardrails-prompt-s3": { type: "string" },
+		"guardrails-prompt-s4": { type: "string" },
+		"guardrails-prompt-s5": { type: "string" },
+		"guardrails-prompt-s6": { type: "string" },
+		"guardrails-prompt-s7": { type: "string" },
+		"guardrails-prompt-s8": { type: "string" },
+		"guardrails-prompt-s9": { type: "string" },
+		"guardrails-response-p1": { type: "string" },
+		"guardrails-response-s1": { type: "string" },
+		"guardrails-response-s10": { type: "string" },
+		"guardrails-response-s11": { type: "string" },
+		"guardrails-response-s12": { type: "string" },
+		"guardrails-response-s13": { type: "string" },
+		"guardrails-response-s14": { type: "string" },
+		"guardrails-response-s2": { type: "string" },
+		"guardrails-response-s3": { type: "string" },
+		"guardrails-response-s4": { type: "string" },
+		"guardrails-response-s5": { type: "string" },
+		"guardrails-response-s6": { type: "string" },
+		"guardrails-response-s7": { type: "string" },
+		"guardrails-response-s8": { type: "string" },
+		"guardrails-response-s9": { type: "string" },
+		"log-classification": { type: "boolean" },
+		"log-management": { type: "number" },
+		"log-management-strategy": { type: "string" },
+		logpush: { type: "boolean" },
+		"logpush-public-key": { type: "string" },
+		"multiprovider-enabled": { type: "boolean" },
+		otel: { type: "string" },
+		"rate-limiting-interval": { type: "number" },
+		"rate-limiting-limit": { type: "number" },
+		"rate-limiting-technique": { type: "string" },
+		"retry-backoff": { type: "string" },
+		"retry-delay": { type: "number" },
+		"retry-max-attempts": { type: "number" },
+		"spend-limits-enabled": { type: "boolean" },
+		"spend-limits-rules": { type: "string" },
+		"store-id": { type: "string" },
+		"stripe-authorization": { type: "string" },
+		"stripe-usage-events": { type: "string" },
+		"workers-ai-billing-mode": { type: "string" },
+		zdr: { type: "boolean" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 ai-gateway gateways update <gateway-id>\n\nUpdates the configuration of an AI Gateway, such as its caching, rate limiting, spend limits, logging, and authentication settings."

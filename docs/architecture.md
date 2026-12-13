@@ -649,6 +649,11 @@ the suffix.
 Commands that forward unknown options (`cf dev` and `cf containers ssh`) do not
 interpret `:file` and forward it verbatim.
 
+Generated builders register eligible options alongside their normal option
+definitions. Hand-written builders use `withFileOptions` for value options
+and ordinary yargs `.option()` for options that already expect paths. The
+shared middleware loads registered inputs before validation and coercion.
+
 Binary multipart field flags take plain file paths. Each part preserves the
 file's bytes and uses its basename as the filename. Array flags accept
 multiple paths, as in `cf ai to-markdown --files first.html second.pdf`.

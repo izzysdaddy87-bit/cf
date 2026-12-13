@@ -14,6 +14,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -21,6 +22,35 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"destination-conf": { type: "string" },
+		enabled: { type: "boolean" },
+		filter: { type: "string" },
+		"filter-attack-traffic": { type: "boolean" },
+		frequency: { type: "string" },
+		kind: { type: "string" },
+		"logpull-options": { type: "string" },
+		"max-upload-bytes": { type: "number" },
+		"max-upload-interval-seconds": { type: "number" },
+		"max-upload-records": { type: "number" },
+		name: { type: "string" },
+		"output-options-cve-2021-44228": { type: "boolean" },
+		"output-options-batch-prefix": { type: "string" },
+		"output-options-batch-suffix": { type: "string" },
+		"output-options-field-delimiter": { type: "string" },
+		"output-options-field-names": { type: "string", array: true },
+		"output-options-merge-subrequests": { type: "boolean" },
+		"output-options-output-type": { type: "string" },
+		"output-options-record-delimiter": { type: "string" },
+		"output-options-record-prefix": { type: "string" },
+		"output-options-record-suffix": { type: "string" },
+		"output-options-record-template": { type: "string" },
+		"output-options-sample-rate": { type: "number" },
+		"output-options-timestamp-format": { type: "string" },
+		"ownership-challenge": { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 logpush account-jobs update <job-id>\n\nUpdates a Logpush job.\n\nRuns against your account. Pass --zone to run against a zone instead. CLOUDFLARE_ZONE_ID is ignored."

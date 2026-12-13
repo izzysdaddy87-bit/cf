@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, parseObjectArray } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -21,6 +22,35 @@ import { promptForRequiredField } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"check-regions": { type: "string", array: true },
+		description: { type: "string" },
+		enabled: { type: "boolean" },
+		"health-sources": { type: "string", array: true },
+		latitude: { type: "number" },
+		"load-shedding-default-percent": { type: "number" },
+		"load-shedding-default-policy": { type: "string" },
+		"load-shedding-mode": { type: "string" },
+		"load-shedding-scaling-factor": { type: "number" },
+		"load-shedding-session-percent": { type: "number" },
+		"load-shedding-session-policy": { type: "string" },
+		"load-shedding-target-load": { type: "number" },
+		longitude: { type: "number" },
+		"minimum-origins": { type: "number" },
+		monitor: { type: "string" },
+		"monitor-group": { type: "string" },
+		name: { type: "string" },
+		networks: { type: "string", array: true },
+		"notification-email": { type: "string" },
+		"notification-filter-origin-disable": { type: "boolean" },
+		"notification-filter-origin-healthy": { type: "boolean" },
+		"notification-filter-pool-disable": { type: "boolean" },
+		"notification-filter-pool-healthy": { type: "boolean" },
+		"origin-steering-policy": { type: "string" },
+		origins: { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage("$0 load-balancers pools create\n\nCreate a new pool.")
 		.option("check-regions", {

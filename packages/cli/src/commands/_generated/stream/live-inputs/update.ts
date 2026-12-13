@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, parseJsonMap } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -20,6 +21,20 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"default-creator": { type: "string" },
+		"delete-recording-after-days": { type: "number" },
+		enabled: { type: "boolean" },
+		meta: { type: "string" },
+		"prefer-low-latency": { type: "boolean" },
+		"recording-allowed-origins": { type: "string", array: true },
+		"recording-hide-live-viewer-count": { type: "boolean" },
+		"recording-mode": { type: "string" },
+		"recording-require-signed-urls": { type: "boolean" },
+		"recording-timeout-seconds": { type: "number" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 stream live-inputs update <live-input-identifier>\n\nUpdates a specified live input."

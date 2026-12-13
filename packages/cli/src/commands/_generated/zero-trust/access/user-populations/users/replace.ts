@@ -18,7 +18,7 @@ import {
 	setNestedValue,
 } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
-import { markFilePathOptions } from "#lib/file-options.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { readFileForFlag } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -26,7 +26,28 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
-	markFilePathOptions(yargs, "file");
+	registerFileOptions(yargs, {
+		"user-population-id": { type: "string" },
+		active: { type: "boolean" },
+		"display-name": { type: "string" },
+		emails: { type: "string" },
+		"external-id": { type: "string" },
+		"meta-created": { type: "string" },
+		"meta-last-modified": { type: "string" },
+		"meta-location": { type: "string" },
+		"meta-resource-type": { type: "string" },
+		"meta-version": { type: "string" },
+		"name-family-name": { type: "string" },
+		"name-formatted": { type: "string" },
+		"name-given-name": { type: "string" },
+		"name-honorific-prefix": { type: "string" },
+		"name-honorific-suffix": { type: "string" },
+		"name-middle-name": { type: "string" },
+		schemas: { type: "string", array: true },
+		"user-name": { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 zero-trust access user-populations users replace <user-id>\n\nReplaces a SCIM user in a user population."

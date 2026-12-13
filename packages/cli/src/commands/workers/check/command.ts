@@ -19,28 +19,30 @@ import {
 	validateBuildOutputMode,
 } from "#lib/build-output.js";
 import { assembleBuildResult } from "#lib/deploy-input.js";
-import { markFilePathOptions } from "#lib/file-options.js";
+import { withFileOptions } from "#lib/file-options.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 
 const DEFAULT_OUTFILE = "worker-startup.cpuprofile";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
-	markFilePathOptions(yargs, "outfile");
-	return yargs
-		.option("outfile", {
+	return withFileOptions(
+		yargs.option("outfile", {
 			type: "string",
 			description: "Output file for the startup CPU profile",
 			default: DEFAULT_OUTFILE,
 			requiresArg: true,
-		})
-		.option("prebuilt", {
-			type: "boolean",
-			description:
-				"Use existing Build Output Specification files without building",
-			default: false,
-		})
-		.option("worker", buildOutputWorkerOption);
+		}),
+		{
+			prebuilt: {
+				type: "boolean",
+				description:
+					"Use existing Build Output Specification files without building",
+				default: false,
+			},
+			worker: buildOutputWorkerOption,
+		}
+	);
 }
 
 type CheckArgs = InferArgs<typeof builder>;

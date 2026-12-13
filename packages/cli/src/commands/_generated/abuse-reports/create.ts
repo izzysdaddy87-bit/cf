@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, setNestedValue } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -24,6 +25,50 @@ import {
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		act: { type: "string" },
+		comments: { type: "string" },
+		company: { type: "string" },
+		email: { type: "string" },
+		email2: { type: "string" },
+		name: { type: "string" },
+		"reported-country": { type: "string" },
+		"reported-user-agent": { type: "string" },
+		tele: { type: "string" },
+		title: { type: "string" },
+		urls: { type: "string" },
+		address1: { type: "string" },
+		"agent-name": { type: "string" },
+		agree: { type: "number" },
+		city: { type: "string" },
+		country: { type: "string" },
+		"host-notification": { type: "string" },
+		"original-work": { type: "string" },
+		"owner-notification": { type: "string" },
+		signature: { type: "string" },
+		state: { type: "string" },
+		justification: { type: "string" },
+		"trademark-number": { type: "string" },
+		"trademark-office": { type: "string" },
+		"trademark-symbol": { type: "string" },
+		"destination-ips": { type: "string" },
+		"ports-protocols": { type: "string" },
+		"source-ips": { type: "string" },
+		"ncmec-notification": { type: "string" },
+		"reg-who-request-reg-who-authorization-statement": { type: "string" },
+		"reg-who-request-reg-who-good-faith-affirmation": { type: "boolean" },
+		"reg-who-request-reg-who-lawful-processing-agreement": { type: "boolean" },
+		"reg-who-request-reg-who-legal-basis": { type: "string" },
+		"reg-who-request-reg-who-request-type": { type: "string" },
+		"reg-who-request-reg-who-requested-data-elements": {
+			type: "string",
+			array: true,
+		},
+		"reg-who-request-reg-who-requestor-type": { type: "string" },
+		"ncsei-subject-representation": { type: "boolean" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 abuse-reports create <report-type>\n\nSubmit an abuse report of a particular type. Requires the abuse-reports entitlement on the account (Enterprise accounts have it by default; other accounts must request access) and an API token with the `Trust and Safety Write` permission. If the account is not entitled, the request is rejected with an HTTP `401` response (see below). Delegated reports: In limited circumstances, Cloudflare delegates processing of abuse reports to select customers who have established abuse-handling programs. For these customers, Cloudflare may forward abuse reports directly and in full—including reporter contact information, comments, and supporting evidence—without redaction or preprocessing by Cloudflare. This allows the customer to investigate and respond using their own policies and processes. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of the `host_notification` and `owner_notification` values."

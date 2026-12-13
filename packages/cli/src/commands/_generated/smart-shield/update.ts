@@ -9,11 +9,20 @@ import type { Argv, CommandModule } from "yargs";
 import { createCommandClient, getZoneId } from "#lib/auth.js";
 import { compactBody, parseBody } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"cache-reserve-value": { type: "string" },
+		"regional-tiered-cache-value": { type: "string" },
+		"smart-routing-value": { type: "string" },
+		"smart-tiered-cache-value": { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage("$0 smart-shield update\n\nSet Smart Shield Settings.")
 		.option("cache-reserve-value", {

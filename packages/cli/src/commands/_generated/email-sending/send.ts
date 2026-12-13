@@ -18,6 +18,7 @@ import {
 	parseObjectArray,
 } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
@@ -25,6 +26,25 @@ import { promptForRequiredField } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		attachments: { type: "string" },
+		"bcc-address": { type: "string" },
+		"bcc-name": { type: "string" },
+		"cc-address": { type: "string" },
+		"cc-name": { type: "string" },
+		"from-address": { type: "string" },
+		"from-name": { type: "string" },
+		headers: { type: "string" },
+		html: { type: "string" },
+		"reply-to-address": { type: "string" },
+		"reply-to-name": { type: "string" },
+		subject: { type: "string" },
+		text: { type: "string" },
+		"to-address": { type: "string" },
+		"to-name": { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 email-sending send\n\nSend an email for the specified account using the structured builder. Provide the sender, recipients, subject, and at least one of text or html; attachments are optional."

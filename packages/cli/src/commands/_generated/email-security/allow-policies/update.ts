@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
@@ -23,6 +24,22 @@ import {
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		comments: { type: "string" },
+		"expires-at": { type: "string" },
+		"is-acceptable-sender": { type: "boolean" },
+		"is-exempt-recipient": { type: "boolean" },
+		"is-recipient": { type: "boolean" },
+		"is-regex": { type: "boolean" },
+		"is-sender": { type: "boolean" },
+		"is-spoof": { type: "boolean" },
+		"is-trusted-sender": { type: "boolean" },
+		pattern: { type: "string" },
+		"pattern-type": { type: "string" },
+		"verify-sender": { type: "boolean" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 email-security allow-policies update <policy-id>\n\nReplaces an existing allow policy in full. Unlike PATCH, every field is taken from the request body, so optional fields that are omitted are reset rather than left untouched. Use this when managing policies declaratively."

@@ -8,12 +8,29 @@ import type { ArgClassification } from "#lib/telemetry/index.js";
 import type { Argv, CommandModule } from "yargs";
 import { createCommandClient, getZoneId } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"exclude-urls": { type: "string" },
+		urls: { type: "string" },
+		hosts: { type: "string" },
+		page: { type: "string" },
+		"per-page": { type: "number" },
+		"order-by": { type: "string" },
+		direction: { type: "string" },
+		"prioritize-malicious": { type: "boolean" },
+		"exclude-cdn-cgi": { type: "boolean" },
+		"exclude-duplicates": { type: "boolean" },
+		status: { type: "string" },
+		"page-url": { type: "string" },
+		export: { type: "string" },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			"$0 client-side-security scripts list\n\nLists scripts detected on webpages in the zone, with filtering and pagination."

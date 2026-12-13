@@ -12,6 +12,7 @@ import {
 	resolveAccountIdSilent,
 } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -19,6 +20,59 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"account-name": { type: "string", array: true },
+		"action-result": { type: "string", array: true },
+		"action-type": { type: "string", array: true },
+		"actor-context": { type: "string", array: true },
+		"actor-email": { type: "string", array: true },
+		"actor-id": { type: "string", array: true },
+		"actor-ip-address": { type: "string", array: true },
+		"actor-token-id": { type: "string", array: true },
+		"actor-token-name": { type: "string", array: true },
+		"actor-type": { type: "string", array: true },
+		"audit-log-id": { type: "string", array: true },
+		id: { type: "string", array: true },
+		"raw-cf-ray-id": { type: "string", array: true },
+		"raw-method": { type: "string", array: true },
+		"raw-status-code": { type: "string", array: true },
+		"raw-uri": { type: "string", array: true },
+		"resource-id": { type: "string", array: true },
+		"resource-product": { type: "string", array: true },
+		"resource-type": { type: "string", array: true },
+		"resource-scope": { type: "string", array: true },
+		"product-category": { type: "string", array: true },
+		"zone-id": { type: "string", array: true },
+		"zone-name": { type: "string", array: true },
+		"account-name-not": { type: "string", array: true },
+		"action-result-not": { type: "string", array: true },
+		"action-type-not": { type: "string", array: true },
+		"actor-context-not": { type: "string", array: true },
+		"actor-email-not": { type: "string", array: true },
+		"actor-id-not": { type: "string", array: true },
+		"actor-ip-address-not": { type: "string", array: true },
+		"actor-token-id-not": { type: "string", array: true },
+		"actor-token-name-not": { type: "string", array: true },
+		"actor-type-not": { type: "string", array: true },
+		"audit-log-id-not": { type: "string", array: true },
+		"id-not": { type: "string", array: true },
+		"raw-cf-ray-id-not": { type: "string", array: true },
+		"raw-method-not": { type: "string", array: true },
+		"raw-status-code-not": { type: "string", array: true },
+		"raw-uri-not": { type: "string", array: true },
+		"resource-id-not": { type: "string", array: true },
+		"resource-product-not": { type: "string", array: true },
+		"resource-type-not": { type: "string", array: true },
+		"resource-scope-not": { type: "string", array: true },
+		"zone-id-not": { type: "string", array: true },
+		"zone-name-not": { type: "string", array: true },
+		since: { type: "string" },
+		before: { type: "string" },
+		direction: { type: "string" },
+		limit: { type: "number" },
+		cursor: { type: "string" },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			"$0 accounts logs audit list\n\nGets a list of audit logs for an account."

@@ -9,6 +9,7 @@ import type { Argv, CommandModule } from "yargs";
 import { createCommandClient, getZoneId } from "#lib/auth.js";
 import { compactBody, parseBody, parseJsonMap } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
@@ -16,6 +17,31 @@ import { promptForRequiredField } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		address: { type: "string" },
+		"check-regions": { type: "string", array: true },
+		"consecutive-fails": { type: "number" },
+		"consecutive-successes": { type: "number" },
+		description: { type: "string" },
+		"http-config-allow-insecure": { type: "boolean" },
+		"http-config-expected-body": { type: "string" },
+		"http-config-expected-codes": { type: "string", array: true },
+		"http-config-follow-redirects": { type: "boolean" },
+		"http-config-header": { type: "string" },
+		"http-config-method": { type: "string" },
+		"http-config-path": { type: "string" },
+		"http-config-port": { type: "number" },
+		interval: { type: "number" },
+		name: { type: "string" },
+		retries: { type: "number" },
+		suspended: { type: "boolean" },
+		"tcp-config-method": { type: "string" },
+		"tcp-config-port": { type: "number" },
+		timeout: { type: "number" },
+		type: { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage("$0 smart-shield health-checks create\n\nCreate a new health check.")
 		.option("address", {

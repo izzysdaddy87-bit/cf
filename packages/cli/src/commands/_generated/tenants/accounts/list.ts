@@ -8,12 +8,31 @@ import type { ArgClassification } from "#lib/telemetry/index.js";
 import type { Argv, CommandModule } from "yargs";
 import { createCommandClient } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"tenant-id": { type: "string" },
+		"account-pubname": { type: "string" },
+		"account-pubname-starts-with": { type: "string" },
+		"account-pubname-ends-with": { type: "string" },
+		"account-pubname-contains": { type: "string" },
+		name: { type: "string" },
+		"name-starts-with": { type: "string" },
+		"name-ends-with": { type: "string" },
+		"name-contains": { type: "string" },
+		status: { type: "string" },
+		"order-by": { type: "string" },
+		direction: { type: "string" },
+		"include-total": { type: "boolean" },
+		"page-token": { type: "string" },
+		"page-size": { type: "number" },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			"$0 tenants accounts list\n\nLists all Cloudflare accounts across this tenant's hierarchy using the legacy Account response shape. Use `GET /organizations/{organization_id}/accounts` to list only accounts immediately attached to a specific Organization using the modern Account response shape. Use `page_token` and `page_size` for cursor pagination."

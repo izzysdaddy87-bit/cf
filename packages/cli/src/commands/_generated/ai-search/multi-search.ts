@@ -20,6 +20,7 @@ import {
 	setNestedValue,
 } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -27,6 +28,31 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		namespace: { type: "string" },
+		"ai-search-options-cache-cache-threshold": { type: "string" },
+		"ai-search-options-cache-enabled": { type: "boolean" },
+		"ai-search-options-custom-metadata": { type: "string" },
+		"ai-search-options-instance-ids": { type: "string", array: true },
+		"ai-search-options-query-rewrite-enabled": { type: "boolean" },
+		"ai-search-options-query-rewrite-model": { type: "string" },
+		"ai-search-options-query-rewrite-rewrite-prompt": { type: "string" },
+		"ai-search-options-reranking-enabled": { type: "boolean" },
+		"ai-search-options-reranking-match-threshold": { type: "number" },
+		"ai-search-options-reranking-model": { type: "string" },
+		"ai-search-options-retrieval-boost-by": { type: "string" },
+		"ai-search-options-retrieval-context-expansion": { type: "number" },
+		"ai-search-options-retrieval-filters": { type: "string" },
+		"ai-search-options-retrieval-fusion-method": { type: "string" },
+		"ai-search-options-retrieval-keyword-match-mode": { type: "string" },
+		"ai-search-options-retrieval-match-threshold": { type: "number" },
+		"ai-search-options-retrieval-max-num-results": { type: "number" },
+		"ai-search-options-retrieval-retrieval-type": { type: "string" },
+		"ai-search-options-retrieval-return-on-failure": { type: "boolean" },
+		messages: { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 ai-search multi-search [query]\n\nPerforms a semantic search query against multiple AI Search instances in parallel, merging the retrieved results into a single ranked response."

@@ -8,12 +8,28 @@ import type { ArgClassification } from "#lib/telemetry/index.js";
 import type { Argv, CommandModule } from "yargs";
 import { createCommandClient } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		id: { type: "string" },
+		export: { type: "boolean" },
+		"action-type": { type: "string" },
+		"actor-ip": { type: "string" },
+		"actor-email": { type: "string" },
+		since: { type: "string" },
+		before: { type: "string" },
+		"zone-name": { type: "string" },
+		direction: { type: "string" },
+		"per-page": { type: "number" },
+		page: { type: "number" },
+		"hide-user-logs": { type: "boolean" },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			"$0 user audit-logs list\n\nGets a list of audit logs for a user account. Can be filtered by who made the change, on which zone, and the timeframe of the change."

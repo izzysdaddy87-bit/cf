@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, parseObjectArray } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
@@ -23,6 +24,33 @@ import {
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"approval-groups": { type: "string" },
+		"approval-required": { type: "boolean" },
+		"connection-rules-rdp-allowed-clipboard-local-to-remote-formats": {
+			type: "string",
+			array: true,
+		},
+		"connection-rules-rdp-allowed-clipboard-remote-to-local-formats": {
+			type: "string",
+			array: true,
+		},
+		"isolation-required": { type: "boolean" },
+		"mfa-config-allowed-authenticators": { type: "string", array: true },
+		"mfa-config-mfa-disabled": { type: "boolean" },
+		"mfa-config-session-duration": { type: "string" },
+		"purpose-justification-prompt": { type: "string" },
+		"purpose-justification-required": { type: "boolean" },
+		"session-duration": { type: "string" },
+		decision: { type: "string" },
+		exclude: { type: "string" },
+		include: { type: "string" },
+		name: { type: "string" },
+		"policy-resolution-account-id": { type: "string" },
+		require: { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 zero-trust access policies update <policy-id>\n\nUpdates a Access reusable policy."

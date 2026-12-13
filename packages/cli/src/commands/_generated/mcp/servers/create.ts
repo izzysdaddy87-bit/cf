@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, parseObjectArray } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
@@ -23,6 +24,21 @@ import {
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"auth-credentials": { type: "string" },
+		"auth-type": { type: "string" },
+		"client-secret": { type: "string" },
+		description: { type: "string" },
+		hostname: { type: "string" },
+		id: { type: "string" },
+		"is-shared-oauth-callback-enabled": { type: "boolean" },
+		name: { type: "string" },
+		"secure-web-gateway": { type: "boolean" },
+		"updated-prompts": { type: "string" },
+		"updated-tools": { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 mcp servers create\n\nCreates a new MCP server for connecting to an upstream MCP endpoint."

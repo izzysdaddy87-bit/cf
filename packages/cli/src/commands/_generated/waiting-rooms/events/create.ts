@@ -9,6 +9,7 @@ import type { Argv, CommandModule } from "yargs";
 import { createCommandClient, getZoneId } from "#lib/auth.js";
 import { compactBody, parseBody } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
@@ -16,6 +17,25 @@ import { promptForRequiredField } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"custom-page-html": { type: "string" },
+		description: { type: "string" },
+		"disable-session-renewal": { type: "boolean" },
+		"event-end-time": { type: "string" },
+		"event-start-time": { type: "string" },
+		name: { type: "string" },
+		"new-users-per-minute": { type: "number" },
+		"prequeue-start-time": { type: "string" },
+		"queueing-method": { type: "string" },
+		"session-duration": { type: "number" },
+		"shuffle-at-event-start": { type: "boolean" },
+		suspended: { type: "boolean" },
+		"total-active-users": { type: "number" },
+		"turnstile-action": { type: "string" },
+		"turnstile-mode": { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 waiting-rooms events create <waiting-room-id>\n\nOnly available for the Waiting Room Advanced subscription. Creates an event for a waiting room. An event takes place during a specified period of time, temporarily changing the behavior of a waiting room. While the event is active, some of the properties in the event's configuration may either override or inherit from the waiting room's configuration. Note that events cannot overlap with each other, so only one event can be active at a time."

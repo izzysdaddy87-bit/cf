@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, setNestedValue } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -21,6 +22,31 @@ import { promptForRequiredField } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"x-magic-new-hc-target": { type: "string" },
+		"automatic-return-routing": { type: "boolean" },
+		"bgp-customer-asn": { type: "number" },
+		"bgp-export-filter-id": { type: "string" },
+		"bgp-extra-prefixes": { type: "string", array: true },
+		"bgp-import-filter-id": { type: "string" },
+		"bgp-md5-key": { type: "string" },
+		"cloudflare-endpoint": { type: "string" },
+		"custom-remote-identities-fqdn-id": { type: "string" },
+		"customer-endpoint": { type: "string" },
+		description: { type: "string" },
+		"health-check-enabled": { type: "boolean" },
+		"health-check-rate": { type: "string" },
+		"health-check-target-saved": { type: "string" },
+		"health-check-type": { type: "string" },
+		"health-check-direction": { type: "string" },
+		"interface-address": { type: "string" },
+		"interface-address6": { type: "string" },
+		name: { type: "string" },
+		psk: { type: "string" },
+		"replay-protection": { type: "boolean" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 magic-transit ipsec-tunnels update <ipsec-tunnel-id>\n\nUpdates a specific IPsec tunnel associated with an account. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes."

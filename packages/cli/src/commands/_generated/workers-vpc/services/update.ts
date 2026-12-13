@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -24,6 +25,25 @@ import {
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"host-ipv4": { type: "string" },
+		"host-network-tunnel-id": { type: "string" },
+		"host-ipv6": { type: "string" },
+		"host-hostname": { type: "string" },
+		"host-resolver-network-resolver-ips": { type: "string", array: true },
+		"host-resolver-network-tunnel-id": { type: "string" },
+		name: { type: "string" },
+		"tls-settings-cert-verification-mode": { type: "string" },
+		"tls-settings-certificate-authority": { type: "string" },
+		"tls-settings-client-certificate": { type: "string" },
+		type: { type: "string" },
+		"http-port": { type: "number" },
+		"https-port": { type: "number" },
+		"app-protocol": { type: "string" },
+		"tcp-port": { type: "number" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 workers-vpc services update <service-id>\n\nUpdates an existing Workers VPC connectivity service by its ID."

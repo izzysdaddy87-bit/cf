@@ -9,6 +9,7 @@ import type { Argv, CommandModule } from "yargs";
 import { createCommandClient, getZoneId } from "#lib/auth.js";
 import { compactBody, parseBody, parseObjectArray } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
@@ -16,6 +17,32 @@ import { promptForRequiredField } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"additional-routes": { type: "string" },
+		"cookie-attributes-samesite": { type: "string" },
+		"cookie-attributes-secure": { type: "string" },
+		"cookie-suffix": { type: "string" },
+		"custom-page-html": { type: "string" },
+		"default-template-language": { type: "string" },
+		description: { type: "string" },
+		"disable-session-renewal": { type: "boolean" },
+		"enabled-origin-commands": { type: "string", array: true },
+		host: { type: "string" },
+		"json-response-enabled": { type: "boolean" },
+		name: { type: "string" },
+		"new-users-per-minute": { type: "number" },
+		path: { type: "string" },
+		"queue-all": { type: "boolean" },
+		"queueing-method": { type: "string" },
+		"queueing-status-code": { type: "number" },
+		"session-duration": { type: "number" },
+		suspended: { type: "boolean" },
+		"total-active-users": { type: "number" },
+		"turnstile-action": { type: "string" },
+		"turnstile-mode": { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 waiting-rooms update <waiting-room-id>\n\nUpdates a configured waiting room."

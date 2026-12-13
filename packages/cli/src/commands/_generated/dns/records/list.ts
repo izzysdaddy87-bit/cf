@@ -8,12 +8,54 @@ import type { ArgClassification } from "#lib/telemetry/index.js";
 import type { Argv, CommandModule } from "yargs";
 import { createCommandClient, getZoneId } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		name: { type: "string" },
+		"name-exact": { type: "string" },
+		"name-contains": { type: "string" },
+		"name-startswith": { type: "string" },
+		"name-endswith": { type: "string" },
+		type: { type: "string" },
+		content: { type: "string" },
+		"content-exact": { type: "string" },
+		"content-contains": { type: "string" },
+		"content-startswith": { type: "string" },
+		"content-endswith": { type: "string" },
+		proxied: { type: "boolean" },
+		match: { type: "string" },
+		comment: { type: "string" },
+		"comment-present": { type: "string" },
+		"comment-absent": { type: "string" },
+		"comment-exact": { type: "string" },
+		"comment-contains": { type: "string" },
+		"comment-startswith": { type: "string" },
+		"comment-endswith": { type: "string" },
+		tag: { type: "string" },
+		"tag-present": { type: "string" },
+		"tag-absent": { type: "string" },
+		"tag-exact": { type: "string" },
+		"tag-contains": { type: "string" },
+		"tag-startswith": { type: "string" },
+		"tag-endswith": { type: "string" },
+		search: { type: "string" },
+		"tag-match": { type: "string" },
+		cursor: { type: "string" },
+		"prev-cursor": { type: "string" },
+		page: { type: "number" },
+		"per-page": { type: "number" },
+		order: { type: "string" },
+		direction: { type: "string" },
+		"include-shadow-metadata": { type: "boolean" },
+		"shadowed-by-name": { type: "string" },
+		"shadowing-name": { type: "string" },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			"$0 dns records list\n\nList, search, sort, and filter a zone's DNS records. Requests with `cursor` or `prev_cursor` use cursor pagination. Otherwise, the endpoint uses offset pagination. To start cursor pagination, set `cursor` to an empty value, then pass `result_info.cursor` from the previous response to request the next page. Cursor-paginated responses do not include `page`, `total_count`, or `total_pages`. Cursor tokens are opaque and can vary in length. Pass them back unchanged and do not assume a fixed length."

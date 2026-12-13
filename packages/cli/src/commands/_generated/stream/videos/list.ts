@@ -12,6 +12,7 @@ import {
 	resolveAccountIdSilent,
 } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -19,6 +20,24 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		status: { type: "string" },
+		creator: { type: "string" },
+		type: { type: "string" },
+		asc: { type: "boolean" },
+		"video-name": { type: "string" },
+		search: { type: "string" },
+		start: { type: "string" },
+		end: { type: "string" },
+		"include-counts": { type: "boolean" },
+		id: { type: "string" },
+		name: { type: "string" },
+		"live-input-id": { type: "string" },
+		before: { type: "string" },
+		after: { type: "string" },
+		limit: { type: "number" },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			"$0 stream videos list\n\nLists up to 1000 videos from a single request. For a specific range, refer to the optional parameters."

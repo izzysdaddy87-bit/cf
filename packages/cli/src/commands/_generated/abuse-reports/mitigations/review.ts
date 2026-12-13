@@ -13,12 +13,34 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, parseObjectArray } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		appeals: { type: "string" },
+		"data-city": { type: "string" },
+		"data-company": { type: "string" },
+		"data-counter-notice-response": { type: "string" },
+		"data-country": { type: "string" },
+		"data-email": { type: "string" },
+		"data-full-name": { type: "string" },
+		"data-jurisdiction-consent": { type: "boolean" },
+		"data-perjury-attestation": { type: "boolean" },
+		"data-phone-number": { type: "string" },
+		"data-signature": { type: "string" },
+		"data-state": { type: "string" },
+		"data-street-address": { type: "string" },
+		"data-urls": { type: "string", array: true },
+		"data-zip-code": { type: "string" },
+		explanation: { type: "string" },
+		type: { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 abuse-reports mitigations review <report-id>\n\nRequest a review of mitigations applied because of an abuse report, or submit a report-level appeal. - To request a review of specific mitigations, send `appeals` with the mitigation IDs and reasons. Repeating a request for a mitigation with an unresolved appeal is idempotent and returns that mitigation in the in-review state. - To submit a report-level appeal, send `type` and, for a `counter_notice`, the counter-notice details in `data`. Report-level appeals are available for DMCA (copyright) reports, and for trademark reports where enabled."

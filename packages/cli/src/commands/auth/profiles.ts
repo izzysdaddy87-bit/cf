@@ -6,6 +6,7 @@ import { theme } from "../../lib/ui/index.js";
 import { log } from "../../lib/ui/log.js";
 import type { CommonYargsOptions } from "../../lib/cli-types.js";
 import type { ArgumentsCamelCase, Argv, CommandModule } from "yargs";
+import { withFileOptions } from "#lib/file-options.js";
 
 interface CreateArgs extends CommonYargsOptions {
 	name: string;
@@ -56,29 +57,32 @@ export const createCommand: CommandModule<object, CreateArgs> = {
 	describe: "Create or re-authenticate a named auth profile",
 
 	builder: (yargs: Argv): Argv<CreateArgs> =>
-		yargs
-			.positional("name", {
+		withFileOptions(
+			yargs.positional("name", {
 				type: "string",
 				description: "Name for the auth profile",
 				demandOption: true,
-			})
-			.option("browser", {
-				type: "boolean",
-				description:
-					"Open the authorization link in a browser (use --no-browser to print it instead)",
-				default: true,
-			})
-			.option("device", {
-				type: "boolean",
-				description:
-					"Use OAuth device authorization (use --no-device for the localhost callback flow)",
-				default: true,
-			})
-			.option("scopes", {
-				type: "string",
-				array: true,
-				description: "The set of OAuth scopes to request",
-			}) as Argv<CreateArgs>,
+			}),
+			{
+				browser: {
+					type: "boolean",
+					description:
+						"Open the authorization link in a browser (use --no-browser to print it instead)",
+					default: true,
+				},
+				device: {
+					type: "boolean",
+					description:
+						"Use OAuth device authorization (use --no-device for the localhost callback flow)",
+					default: true,
+				},
+				scopes: {
+					type: "string",
+					array: true,
+					description: "The set of OAuth scopes to request",
+				},
+			}
+		) as Argv<CreateArgs>,
 
 	handler: async (argv: ArgumentsCamelCase<CreateArgs>): Promise<void> => {
 		assertNoProfileFlag(

@@ -18,6 +18,7 @@ import {
 	parseObjectArray,
 } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -25,6 +26,47 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"cache-ttl": { type: "number" },
+		browser: { type: "string" },
+		"action-timeout": { type: "number" },
+		"add-script-tag": { type: "string" },
+		"add-style-tag": { type: "string" },
+		"allow-request-pattern": { type: "string", array: true },
+		"allow-resource-types": { type: "string", array: true },
+		"authenticate-password": { type: "string" },
+		"authenticate-username": { type: "string" },
+		"best-attempt": { type: "boolean" },
+		cookies: { type: "string" },
+		"custom-ai": { type: "string" },
+		"emulate-media-type": { type: "string" },
+		"goto-options-referer": { type: "string" },
+		"goto-options-referrer-policy": { type: "string" },
+		"goto-options-timeout": { type: "number" },
+		html: { type: "string" },
+		prompt: { type: "string" },
+		"reject-request-pattern": { type: "string", array: true },
+		"reject-resource-types": { type: "string", array: true },
+		"response-format-json-schema": { type: "string" },
+		"response-format-type": { type: "string" },
+		"set-extra-httpheaders": { type: "string" },
+		"set-java-script-enabled": { type: "boolean" },
+		url: { type: "string" },
+		"user-agent": { type: "string" },
+		"viewport-device-scale-factor": { type: "number" },
+		"viewport-has-touch": { type: "boolean" },
+		"viewport-height": { type: "number" },
+		"viewport-is-landscape": { type: "boolean" },
+		"viewport-is-mobile": { type: "boolean" },
+		"viewport-width": { type: "number" },
+		"wait-for-selector-hidden": { type: "boolean" },
+		"wait-for-selector-selector": { type: "string" },
+		"wait-for-selector-timeout": { type: "number" },
+		"wait-for-selector-visible": { type: "boolean" },
+		"wait-for-timeout": { type: "number" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 browser-run quick-action json\n\nGets json from a webpage from a provided URL or HTML. Pass `prompt` or `schema` in the body. Control page loading with `gotoOptions` and `waitFor*` options."

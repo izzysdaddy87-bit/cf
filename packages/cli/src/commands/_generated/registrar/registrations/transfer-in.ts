@@ -18,12 +18,42 @@ import {
 	setNestedValue,
 } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		prefer: { type: "string" },
+		"auth-code": { type: "string" },
+		"auto-renew": { type: "boolean" },
+		"contact-extensions": { type: "string" },
+		"contacts-administrator-email": { type: "string" },
+		"contacts-administrator-fax": { type: "string" },
+		"contacts-administrator-phone": { type: "string" },
+		"contacts-administrator-postal-info-name": { type: "string" },
+		"contacts-administrator-postal-info-organization": { type: "string" },
+		"contacts-billing-email": { type: "string" },
+		"contacts-billing-fax": { type: "string" },
+		"contacts-billing-phone": { type: "string" },
+		"contacts-billing-postal-info-name": { type: "string" },
+		"contacts-billing-postal-info-organization": { type: "string" },
+		"contacts-registrant-email": { type: "string" },
+		"contacts-registrant-fax": { type: "string" },
+		"contacts-registrant-phone": { type: "string" },
+		"contacts-registrant-postal-info-name": { type: "string" },
+		"contacts-registrant-postal-info-organization": { type: "string" },
+		"contacts-technical-email": { type: "string" },
+		"contacts-technical-fax": { type: "string" },
+		"contacts-technical-phone": { type: "string" },
+		"contacts-technical-postal-info-name": { type: "string" },
+		"contacts-technical-postal-info-organization": { type: "string" },
+		"privacy-mode": { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 registrar registrations transfer-in <domain-name>\n\nStarts a domain transfer-in workflow. This is typically a billable operation — successful transfers charge the account's default payment method, except for extensions with zero transfer pricing (e.g. UK extensions). All successful domain transfers are non-refundable. ### How transfers work Domain transfers move a domain from another registrar to Cloudflare. Transfers typically take 1-10 days due to ICANN-mandated approval windows. ### Prerequisites - The domain must already have a zone in the Cloudflare account (added through the dashboard or zone API). - The zone must have DNSSec disabled. - For billable transfers (i.e. extensions with non-zero transfer pricing), the account must have a billing profile with a valid default payment method. Set this up at `https://dash.cloudflare.com/{account_id}/billing/payment-info`. - The domain must be unlocked at the current registrar. - An authorization/EPP code from the current registrar is required, except for UK extensions — see Auth code below. ### Auth code An authorization code (also called EPP code, transfer key, or auth-info code) is required for most extensions, with the exception of UK extensions. Obtain this from your current registrar's control panel. The auth code in the request body must be base64-encoded per RFC 4648 §4 (standard alphabet, no line breaks). ### Response behavior Successful transfer initiation returns `202 Accepted`. Validation or initiation failures return the documented `4XX` responses. Poll `GET /accounts/{account_id}/registrar/registrations/{domain_name}/transfer-in-status` to track progress. ### Premium domains Premium domain transfers are not currently supported by this API. Please use the [dashboard](https://dash.cloudflare.com/) for now. ### Billing The account's default payment method is charged upon successful transfer completion, unless the extension has zero transfer pricing (e.g. UK extensions). The transfer adds time to the domain's existing expiration date (typically 1 year)."

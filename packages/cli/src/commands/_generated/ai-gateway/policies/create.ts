@@ -14,6 +14,7 @@ import {
 import { compactBody, parseBody, parseObjectArray } from "#lib/body-parser.js";
 import { validateBodyUnions } from "#lib/body-unions.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -25,6 +26,23 @@ import {
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"action-type": { type: "string" },
+		"action-except": { type: "boolean" },
+		"action-alerts": { type: "string" },
+		"action-amount": { type: "number" },
+		"action-period": { type: "string" },
+		"action-technique": { type: "string" },
+		"action-window": { type: "number" },
+		actor: { type: "string" },
+		condition: { type: "string" },
+		enabled: { type: "boolean" },
+		name: { type: "string" },
+		"resource-models": { type: "string", array: true },
+		"resource-providers": { type: "string", array: true },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 ai-gateway policies create <gateway-id>\n\nCreates a policy on a gateway. It applies to requests as soon as it's created. A gateway can have up to 100 policies."

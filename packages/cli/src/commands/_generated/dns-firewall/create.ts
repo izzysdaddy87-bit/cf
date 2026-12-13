@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -21,6 +22,22 @@ import { promptForRequiredField } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"attack-mitigation-enabled": { type: "boolean" },
+		"attack-mitigation-only-when-upstream-unhealthy": { type: "boolean" },
+		"deprecate-any-requests": { type: "boolean" },
+		"ecs-fallback": { type: "boolean" },
+		"maximum-cache-ttl": { type: "number" },
+		"minimum-cache-ttl": { type: "number" },
+		name: { type: "string" },
+		"negative-cache-ttl": { type: "number" },
+		ratelimit: { type: "number" },
+		retries: { type: "number" },
+		"upstream-ips": { type: "string", array: true },
+		"dns-firewall-ip-count": { type: "number" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage("$0 dns-firewall create\n\nCreate a DNS Firewall cluster")
 		.option("attack-mitigation-enabled", {

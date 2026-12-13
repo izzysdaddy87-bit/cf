@@ -19,6 +19,7 @@ import {
 } from "#lib/body-parser.js";
 import { validateBodyUnions } from "#lib/body-unions.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -26,6 +27,78 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"based-on-profile-revision": { type: "number" },
+		"based-on-topic-fingerprint": { type: "string" },
+		"confirm-query": { type: "boolean" },
+		"dataset-scope-type": { type: "string" },
+		"dataset-scope-dataset-ids": { type: "string", array: true },
+		"definition-additional-criteria": { type: "string" },
+		"definition-criterion-selections-add": { type: "string", array: true },
+		"definition-criterion-selections-remove": { type: "string", array: true },
+		"definition-event-source": { type: "string" },
+		"definition-mode": { type: "string" },
+		"definition-question-mode": { type: "string" },
+		"definition-question-value": { type: "string" },
+		"definition-schema-version": { type: "number" },
+		"definition-selections-actor-notes": { type: "string" },
+		"definition-selections-actor-types-mode": { type: "string" },
+		"definition-selections-actor-types-value": { type: "string", array: true },
+		"definition-selections-actors-add": { type: "string", array: true },
+		"definition-selections-actors-remove": { type: "string", array: true },
+		"definition-selections-attributed-countries": {
+			type: "string",
+			array: true,
+		},
+		"definition-selections-countries-mode": { type: "string" },
+		"definition-selections-countries-value": { type: "string", array: true },
+		"definition-selections-cves": { type: "string", array: true },
+		"definition-selections-excluded-actors": { type: "string", array: true },
+		"definition-selections-key-suppliers-mode": { type: "string" },
+		"definition-selections-key-suppliers-value": { type: "string" },
+		"definition-selections-malware-tools": { type: "string", array: true },
+		"definition-selections-motivations-mode": { type: "string" },
+		"definition-selections-motivations-value": { type: "string", array: true },
+		"definition-selections-peers-mode": { type: "string" },
+		"definition-selections-peers-value": { type: "string" },
+		"definition-selections-sectors-mode": { type: "string" },
+		"definition-selections-sectors-value": { type: "string", array: true },
+		"definition-selections-targets-mode": { type: "string" },
+		"definition-selections-targets-value": { type: "string", array: true },
+		"definition-selections-technique-ids": { type: "string", array: true },
+		"definition-selections-technologies-mode": { type: "string" },
+		"definition-selections-technologies-value": { type: "string", array: true },
+		"definition-title-mode": { type: "string" },
+		"definition-title-value": { type: "string" },
+		"definition-topic-id": { type: "string" },
+		"definition-relevance-criteria": { type: "string" },
+		"digest-interval-hours": { type: "number" },
+		"intent-clauses": { type: "string" },
+		"intent-exclusions-actors": { type: "string", array: true },
+		"intent-exclusions-attacker-countries": { type: "string", array: true },
+		"intent-exclusions-categories": { type: "string", array: true },
+		"intent-exclusions-cves": { type: "string", array: true },
+		"intent-exclusions-keywords": { type: "string", array: true },
+		"intent-exclusions-target-countries": { type: "string", array: true },
+		"intent-exclusions-target-industries": { type: "string", array: true },
+		"intent-exclusions-techniques": { type: "string", array: true },
+		"intent-indicators": { type: "string", array: true },
+		"intent-unsupported-terms": { type: "string", array: true },
+		labels: { type: "string", array: true },
+		model: { type: "string" },
+		"notification-mode": { type: "string" },
+		priority: { type: "number" },
+		"query-branches": { type: "string" },
+		"query-version": { type: "number" },
+		"query-source": { type: "string" },
+		requirement: { type: "string" },
+		revision: { type: "number" },
+		status: { type: "string" },
+		title: { type: "string" },
+		tlp: { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 cloudforce-one priority-intelligence update <priority-id>\n\nUpdates a Priority Intelligence Requirement for the authenticated account. Changing the query increments its version; editing the requirement without saving a query marks the query stale. Activating a draft needs a free slot in the active PIR quota; setting `active` on a PIR the matcher paused resumes it without one. Updates to a structured PIR must send its `revision` and change its answers through `definition`; its requirement, title and query are generated. Sending a `definition` and `revision` for a free-form PIR converts it in place: it keeps its ID, status, labels, priority, TLP and match history, and its query, dataset scope and notifications are removed, since structured PIRs are not matched by the PIR matcher and send no notifications. A conversion must not send a `dataset_scope`."

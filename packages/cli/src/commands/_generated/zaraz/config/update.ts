@@ -9,6 +9,7 @@ import type { Argv, CommandModule } from "yargs";
 import { createCommandClient, getZoneId } from "#lib/auth.js";
 import { compactBody, parseBody, parseJsonMap } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
@@ -16,6 +17,53 @@ import { promptForRequiredField } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"analytics-default-purpose": { type: "string" },
+		"analytics-enabled": { type: "boolean" },
+		"analytics-session-exp-time": { type: "number" },
+		"consent-button-text-translations-accept-all": { type: "string" },
+		"consent-button-text-translations-confirm-my-choices": { type: "string" },
+		"consent-button-text-translations-reject-all": { type: "string" },
+		"consent-company-email": { type: "string" },
+		"consent-company-name": { type: "string" },
+		"consent-company-street-address": { type: "string" },
+		"consent-consent-modal-intro-html": { type: "string" },
+		"consent-consent-modal-intro-htmlwith-translations": { type: "string" },
+		"consent-cookie-name": { type: "string" },
+		"consent-custom-css": { type: "string" },
+		"consent-custom-intro-disclaimer-dismissed": { type: "boolean" },
+		"consent-default-language": { type: "string" },
+		"consent-enabled": { type: "boolean" },
+		"consent-hide-modal": { type: "boolean" },
+		"consent-purposes": { type: "string" },
+		"consent-purposes-with-translations": { type: "string" },
+		"consent-tcf-compliant": { type: "boolean" },
+		"data-layer": { type: "boolean" },
+		"debug-key": { type: "string" },
+		"history-change": { type: "boolean" },
+		"settings-auto-inject-script": { type: "boolean" },
+		"settings-bot-score-threshold": { type: "number" },
+		"settings-context-enricher-escaped-worker-name": { type: "string" },
+		"settings-context-enricher-worker-tag": { type: "string" },
+		"settings-cookie-domain": { type: "string" },
+		"settings-ecommerce": { type: "boolean" },
+		"settings-events-api-path": { type: "string" },
+		"settings-hide-external-referer": { type: "boolean" },
+		"settings-hide-ipaddress": { type: "boolean" },
+		"settings-hide-query-params": { type: "boolean" },
+		"settings-hide-user-agent": { type: "boolean" },
+		"settings-init-path": { type: "string" },
+		"settings-inject-iframes": { type: "boolean" },
+		"settings-mc-root-path": { type: "string" },
+		"settings-script-path": { type: "string" },
+		"settings-track-path": { type: "string" },
+		triggers: { type: "string" },
+		variables: { type: "string" },
+		"zaraz-version": { type: "number" },
+		tools: { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage("$0 zaraz config update\n\nUpdates Zaraz configuration for a zone.")
 		.option("analytics-default-purpose", {

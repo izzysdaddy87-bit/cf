@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
@@ -23,6 +24,24 @@ import {
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"source-config-deployments-enabled": { type: "boolean" },
+		"source-config-owner": { type: "string" },
+		"source-config-owner-id": { type: "string" },
+		"source-config-path-excludes": { type: "string", array: true },
+		"source-config-path-includes": { type: "string", array: true },
+		"source-config-pr-comments-enabled": { type: "boolean" },
+		"source-config-preview-branch-excludes": { type: "string", array: true },
+		"source-config-preview-branch-includes": { type: "string", array: true },
+		"source-config-preview-deployment-setting": { type: "string" },
+		"source-config-production-branch": { type: "string" },
+		"source-config-production-deployments-enabled": { type: "boolean" },
+		"source-config-repo-id": { type: "string" },
+		"source-config-repo-name": { type: "string" },
+		type: { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 pages source connect <project-name>\n\nConnect a GitHub or GitLab repository to a Cloudflare Pages project to enable Git-based deployments."

@@ -9,7 +9,9 @@ import {
 	it,
 	vi,
 } from "vite-plus/test";
+import yargs from "yargs";
 import { buildCli } from "../index.js";
+import { configureFileOptions, withFileOptions } from "../lib/file-options.js";
 import { captureOutput } from "./helpers/capture-output.js";
 import { runCf } from "./helpers/run-cf.js";
 import type { TelemetryDispatcher } from "../lib/telemetry/dispatcher.js";
@@ -197,7 +199,61 @@ describe(":file options", () => {
 		captureOutput();
 		await expect(
 			runCf([...args, join(directory, "missing.txt")])
-		).rejects.toThrow("is not supported");
+		).rejects.toThrow(/Unknown arguments?: \S+:file/);
+	});
+
+	it("loads hand-written options and aliases before validation", async () => {
+		const output = captureOutput();
+		await runCf([
+			"containers",
+			"images",
+			"delete",
+			"example/image:tag",
+			"--f:file",
+			file("true"),
+			"--dry-run:file",
+			file("true", "dry-run.txt"),
+		]);
+		expect(JSON.parse(output.stdout())).toMatchObject({
+			dryRun: true,
+			executed: false,
+		});
+	});
+
+	it("rejects specifying both spellings of a scalar file option", async () => {
+		captureOutput();
+		await expect(
+			runCf([
+				"dns",
+				"records",
+				"list",
+				"--dry-run",
+				"--zone",
+				"test-zone",
+				"--per-page:file",
+				file("10"),
+				"--perPage:file",
+				file("20", "other.txt"),
+			])
+		).rejects.toThrow("expects one file path");
+	});
+
+	it("registers companions again when yargs rebuilds the same command", async () => {
+		const args = ["example", "--name:file", file("loaded")];
+		const parser = yargs(args).exitProcess(false).strict();
+		configureFileOptions(parser, args);
+		parser.command(
+			"example",
+			"",
+			(builder) => withFileOptions(builder, { name: { type: "string" } }),
+			() => {}
+		);
+		await expect(parser.parseAsync()).resolves.toMatchObject({
+			name: "loaded",
+		});
+		await expect(parser.parseAsync()).resolves.toMatchObject({
+			name: "loaded",
+		});
 	});
 
 	it("explains the suffix in root help only and never reads paths for help", async () => {

@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, parseJsonMap } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -20,6 +21,50 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"settings-activity-log-enabled": { type: "boolean" },
+		"settings-antivirus-enabled-download-phase": { type: "boolean" },
+		"settings-antivirus-enabled-upload-phase": { type: "boolean" },
+		"settings-antivirus-fail-closed": { type: "boolean" },
+		"settings-antivirus-notification-settings-enabled": { type: "boolean" },
+		"settings-antivirus-notification-settings-include-context": {
+			type: "boolean",
+		},
+		"settings-antivirus-notification-settings-msg": { type: "string" },
+		"settings-antivirus-notification-settings-support-url": { type: "string" },
+		"settings-block-page-background-color": { type: "string" },
+		"settings-block-page-enabled": { type: "boolean" },
+		"settings-block-page-footer-text": { type: "string" },
+		"settings-block-page-header-text": { type: "string" },
+		"settings-block-page-include-context": { type: "boolean" },
+		"settings-block-page-logo-path": { type: "string" },
+		"settings-block-page-mailto-address": { type: "string" },
+		"settings-block-page-mailto-subject": { type: "string" },
+		"settings-block-page-mode": { type: "string" },
+		"settings-block-page-name": { type: "string" },
+		"settings-block-page-suppress-footer": { type: "boolean" },
+		"settings-block-page-target-uri": { type: "string" },
+		"settings-body-scanning-inspection-mode": { type: "string" },
+		"settings-browser-isolation-non-identity-enabled": { type: "boolean" },
+		"settings-browser-isolation-url-browser-isolation-enabled": {
+			type: "boolean",
+		},
+		"settings-certificate-id": { type: "string" },
+		"settings-custom-certificate-enabled": { type: "boolean" },
+		"settings-custom-certificate-id": { type: "string" },
+		"settings-extended-email-matching-enabled": { type: "boolean" },
+		"settings-fips-tls": { type: "boolean" },
+		"settings-host-selector-enabled": { type: "boolean" },
+		"settings-inspection-mode": { type: "string" },
+		"settings-max-ttl-secs": { type: "number" },
+		"settings-protocol-detection-enabled": { type: "boolean" },
+		"settings-regions": { type: "string" },
+		"settings-sandbox-enabled": { type: "boolean" },
+		"settings-sandbox-fallback-action": { type: "string" },
+		"settings-tls-decrypt-enabled": { type: "boolean" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 zero-trust gateway configurations update\n\nUpdate the current Zero Trust account configuration."

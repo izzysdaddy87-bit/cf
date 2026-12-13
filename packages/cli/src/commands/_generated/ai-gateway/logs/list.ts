@@ -12,6 +12,7 @@ import {
 	resolveAccountIdSilent,
 } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -19,6 +20,38 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"gateway-id": { type: "string" },
+		search: { type: "string" },
+		page: { type: "number" },
+		"per-page": { type: "number" },
+		"order-by": { type: "string" },
+		"order-by-direction": { type: "string" },
+		filters: { type: "string", array: true },
+		"meta-info": { type: "boolean" },
+		direction: { type: "string" },
+		"start-date": { type: "string" },
+		"end-date": { type: "string" },
+		"min-cost": { type: "number" },
+		"max-cost": { type: "number" },
+		"min-tokens-in": { type: "number" },
+		"max-tokens-in": { type: "number" },
+		"min-tokens-out": { type: "number" },
+		"max-tokens-out": { type: "number" },
+		"min-total-tokens": { type: "number" },
+		"max-total-tokens": { type: "number" },
+		"min-duration": { type: "number" },
+		"max-duration": { type: "number" },
+		feedback: { type: "string" },
+		success: { type: "boolean" },
+		cached: { type: "boolean" },
+		model: { type: "string" },
+		"model-type": { type: "string" },
+		"ai-gateway-provider": { type: "string" },
+		"request-content-type": { type: "string" },
+		"response-content-type": { type: "string" },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			"$0 ai-gateway logs list\n\nLists request/response log entries for the AI gateway with filtering and pagination."

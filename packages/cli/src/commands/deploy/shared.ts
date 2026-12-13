@@ -28,7 +28,7 @@ import {
 	createVersionsUploadProps,
 } from "../../lib/deploy-input.js";
 import { confirm } from "../../lib/dialog.js";
-import { markFilePathOptions } from "../../lib/file-options.js";
+import { withFileOptions } from "../../lib/file-options.js";
 import { log } from "../../lib/ui/log.js";
 import { runBuild } from "../build/index.js";
 import { createContainerDeployConfig } from "./containers.js";
@@ -44,36 +44,39 @@ import type { Argv } from "yargs";
  * (deploy triggers a deployment; versions create does not).
  */
 export function sharedUploadBuilder(yargs: Argv<CommonYargsOptions>) {
-	markFilePathOptions(yargs, "secrets-file");
-	return yargs
-		.option("prebuilt", {
-			type: "boolean",
-			description:
-				"Deploy existing Build Output Specification files without building",
-			default: false,
-		})
-		.option("tag", {
-			type: "string",
-			description: "A tag to associate with this Worker Version",
-			requiresArg: true,
-		})
-		.option("message", {
-			type: "string",
-			description: "A message to associate with this Worker Version",
-			requiresArg: true,
-		})
-		.option("secrets-file", {
+	return withFileOptions(
+		withFileOptions(yargs, {
+			prebuilt: {
+				type: "boolean",
+				description:
+					"Deploy existing Build Output Specification files without building",
+				default: false,
+			},
+			tag: {
+				type: "string",
+				description: "A tag to associate with this Worker Version",
+				requiresArg: true,
+			},
+			message: {
+				type: "string",
+				description: "A message to associate with this Worker Version",
+				requiresArg: true,
+			},
+		}).option("secrets-file", {
 			type: "string",
 			description: secretsFileDescription,
 			requiresArg: true,
-		})
-		.option("dry-run", {
-			describe:
-				"Build a project and run checks without actually uploading the Worker",
-			type: "boolean",
-			default: false,
-		})
-		.option("worker", buildOutputWorkerOption);
+		}),
+		{
+			"dry-run": {
+				describe:
+					"Build a project and run checks without actually uploading the Worker",
+				type: "boolean",
+				default: false,
+			},
+			worker: buildOutputWorkerOption,
+		}
+	);
 }
 
 export type SharedUploadArgs = InferArgs<typeof sharedUploadBuilder>;

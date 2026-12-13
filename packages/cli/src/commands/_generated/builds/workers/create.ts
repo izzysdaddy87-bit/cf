@@ -19,6 +19,7 @@ import {
 } from "#lib/body-parser.js";
 import { validateBodyUnions } from "#lib/body-unions.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
@@ -29,6 +30,34 @@ import {
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"git-repository-branch": { type: "string" },
+		"git-repository-provider-account-id": { type: "string" },
+		"git-repository-provider-account-name": { type: "string" },
+		"git-repository-provider-type": { type: "string" },
+		"git-repository-repo-id": { type: "string" },
+		"git-repository-repo-name": { type: "string" },
+		"git-repository-grant-id": { type: "string" },
+		"previews-base-config-build-caching-enabled": { type: "boolean" },
+		"previews-base-config-build-command": { type: "string" },
+		"previews-base-config-build-token-uuid": { type: "string" },
+		"previews-base-config-deploy-command": { type: "string" },
+		"previews-base-config-environment-variables": { type: "string" },
+		"previews-base-config-path-excludes": { type: "string", array: true },
+		"previews-base-config-path-includes": { type: "string", array: true },
+		"previews-base-config-root-directory": { type: "string" },
+		"previews-enabled": { type: "boolean" },
+		"production-settings-build-caching-enabled": { type: "boolean" },
+		"production-settings-build-command": { type: "string" },
+		"production-settings-build-token-uuid": { type: "string" },
+		"production-settings-deploy-command": { type: "string" },
+		"production-settings-environment-variables": { type: "string" },
+		"production-settings-path-excludes": { type: "string", array: true },
+		"production-settings-path-includes": { type: "string", array: true },
+		"production-settings-root-directory": { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 builds workers create <script-tag>\n\nConnect a Worker tag to a repository and production build settings."

@@ -14,6 +14,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -21,6 +22,25 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"enforce-dns-only": { type: "boolean" },
+		"zone-defaults-flatten-all-cnames": { type: "boolean" },
+		"zone-defaults-internal-dns-reference-zone-id": { type: "string" },
+		"zone-defaults-multi-provider": { type: "boolean" },
+		"zone-defaults-ns-ttl": { type: "number" },
+		"zone-defaults-secondary-overrides": { type: "boolean" },
+		"zone-defaults-soa-expire": { type: "number" },
+		"zone-defaults-soa-min-ttl": { type: "number" },
+		"zone-defaults-soa-mname": { type: "string" },
+		"zone-defaults-soa-refresh": { type: "number" },
+		"zone-defaults-soa-retry": { type: "number" },
+		"zone-defaults-soa-rname": { type: "string" },
+		"zone-defaults-soa-ttl": { type: "number" },
+		"zone-defaults-zone-mode": { type: "string" },
+		"zone-defaults-nameservers-type": { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 dns settings account edit\n\nUpdate DNS settings for an account or zone\n\nRuns against your account. Pass --zone to run against a zone instead. CLOUDFLARE_ZONE_ID is ignored."

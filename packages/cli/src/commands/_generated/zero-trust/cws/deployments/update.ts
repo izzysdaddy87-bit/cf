@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, parseJsonMap } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
@@ -23,6 +24,19 @@ import {
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"basic-auth-credential-ids": { type: "string", array: true },
+		"default-mode": { type: "string" },
+		description: { type: "string" },
+		"domain-acl-id": { type: "string" },
+		name: { type: "string" },
+		"on-error-action": { type: "string" },
+		"policy-set-ids": { type: "string", array: true },
+		"rego-raise-error": { type: "boolean" },
+		tags: { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 zero-trust cws deployments update <deployment-id>\n\nReplaces the deployment's mutable configuration and resource attachments."

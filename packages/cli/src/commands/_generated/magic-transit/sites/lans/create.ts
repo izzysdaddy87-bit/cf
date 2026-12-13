@@ -18,6 +18,7 @@ import {
 	parseObjectArray,
 } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -25,6 +26,36 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"bond-id": { type: "number" },
+		"ha-link": { type: "boolean" },
+		"is-breakout": { type: "boolean" },
+		"is-prioritized": { type: "boolean" },
+		name: { type: "string" },
+		"nat-static-prefix": { type: "string" },
+		physport: { type: "number" },
+		"remote-subnets": { type: "string" },
+		"routed-subnets": { type: "string" },
+		"static-addressing-address": { type: "string" },
+		"static-addressing-dhcp-relay-server-addresses": {
+			type: "string",
+			array: true,
+		},
+		"static-addressing-dhcp-server-dhcp-options": { type: "string" },
+		"static-addressing-dhcp-server-dhcp-pool-end": { type: "string" },
+		"static-addressing-dhcp-server-dhcp-pool-start": { type: "string" },
+		"static-addressing-dhcp-server-dns-server": { type: "string" },
+		"static-addressing-dhcp-server-dns-servers": {
+			type: "string",
+			array: true,
+		},
+		"static-addressing-dhcp-server-reservations": { type: "string" },
+		"static-addressing-secondary-address": { type: "string" },
+		"static-addressing-virtual-address": { type: "string" },
+		"vlan-tag": { type: "number" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 magic-transit sites lans create <site-id>\n\nCreates a new Site LAN. If the site is in high availability mode, static_addressing is required along with secondary and virtual address."

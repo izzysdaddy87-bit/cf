@@ -12,6 +12,7 @@ import {
 	resolveAccountIdSilent,
 } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -19,6 +20,20 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		comment: { type: "string" },
+		"is-deleted": { type: "boolean" },
+		"network-subset": { type: "string" },
+		"network-superset": { type: "string" },
+		"existed-at": { type: "string" },
+		"tunnel-id": { type: "string" },
+		"route-id": { type: "string" },
+		"tun-types": { type: "string", array: true },
+		"virtual-network-id": { type: "string" },
+		"per-page": { type: "number" },
+		page: { type: "number" },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			"$0 network routes cidr list\n\nLists and filters private network routes in an account."

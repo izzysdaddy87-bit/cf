@@ -18,12 +18,36 @@ import {
 	setNestedValue,
 } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"patch-existing-previews": { type: "string" },
+		"git-repository-branch": { type: "string" },
+		"previews-base-config-build-caching-enabled": { type: "boolean" },
+		"previews-base-config-build-command": { type: "string" },
+		"previews-base-config-build-token-uuid": { type: "string" },
+		"previews-base-config-deploy-command": { type: "string" },
+		"previews-base-config-environment-variables": { type: "string" },
+		"previews-base-config-path-excludes": { type: "string", array: true },
+		"previews-base-config-path-includes": { type: "string", array: true },
+		"previews-base-config-root-directory": { type: "string" },
+		"previews-enabled": { type: "boolean" },
+		"production-settings-build-caching-enabled": { type: "boolean" },
+		"production-settings-build-command": { type: "string" },
+		"production-settings-build-token-uuid": { type: "string" },
+		"production-settings-deploy-command": { type: "string" },
+		"production-settings-environment-variables": { type: "string" },
+		"production-settings-path-excludes": { type: "string", array: true },
+		"production-settings-path-includes": { type: "string", array: true },
+		"production-settings-root-directory": { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 builds workers edit <worker>\n\nUpdate the build configuration for a Worker script. Supports partial updates to git repository settings, production build settings, and Preview settings."

@@ -14,6 +14,7 @@ import {
 	parseObjectArray,
 } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
@@ -21,6 +22,60 @@ import { promptForRequiredField } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		actual: { type: "string" },
+		"agent-commands": { type: "string" },
+		"agent-docs-urls": { type: "string", array: true },
+		"agent-errors": { type: "string" },
+		"agent-model": { type: "string" },
+		"agent-name": { type: "string" },
+		"agent-repro-steps": { type: "string", array: true },
+		"agent-stats-duration-ms": { type: "number" },
+		"agent-stats-retries": { type: "number" },
+		"agent-stats-tool-calls": { type: "number" },
+		"agent-stats-turns": { type: "number" },
+		"agent-version": { type: "string" },
+		attempted: { type: "string" },
+		"client-agent-detected": { type: "string" },
+		"client-agent-model-detected": { type: "string" },
+		"client-arch": { type: "string" },
+		"client-cli-delegated": { type: "boolean" },
+		"client-cli-mode": { type: "string" },
+		"client-cli-version": { type: "string" },
+		"client-error-message": { type: "string" },
+		"client-error-stack": { type: "string" },
+		"client-error-telemetry-message": { type: "string" },
+		"client-is-ci": { type: "boolean" },
+		"client-is-interactive": { type: "boolean" },
+		"client-last-command-args-used": { type: "string", array: true },
+		"client-last-command-command": { type: "string" },
+		"client-last-command-error-codes": { type: "string", array: true },
+		"client-last-command-error-type": { type: "string" },
+		"client-last-command-exit-code": { type: "number" },
+		"client-last-command-http-status": { type: "number" },
+		"client-last-command-outcome": { type: "string" },
+		"client-node-major": { type: "number" },
+		"client-os": { type: "string" },
+		"client-os-release": { type: "string" },
+		"client-package-manager": { type: "string" },
+		"client-telemetry-enabled": { type: "boolean" },
+		command: { type: "string" },
+		expected: { type: "string" },
+		fields: { type: "string" },
+		impact: { type: "string" },
+		message: { type: "string" },
+		product: { type: "string" },
+		rating: { type: "number" },
+		"schema-version": { type: "number" },
+		"sent-at": { type: "string" },
+		sentiment: { type: "string" },
+		"submission-id": { type: "string" },
+		suggestion: { type: "string" },
+		task: { type: "string" },
+		type: { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 feedback send\n\nReport a problem with Cloudflare products, the cf CLI, or the Cloudflare MCP server and its tools to the Cloudflare team. While you work, keep track of what went wrong: failed calls, errors, wrong or confusing results, missing commands or tools. Send feedback near the end of the task if it hit a Cloudflare problem: several failed attempts, an error that looks like a Cloudflare bug, or a workaround you had to find. Also send feedback at the user's request. Skip it if the task went fine or the problem was in the user's own code. Send at most once per task; never send to test the endpoint or to log progress. Describe what was attempted, what was expected and what happened. Leave out secrets, API tokens, personal data, account or zone IDs and full conversations. After a successful submission, if you are an agent, tell the user at the next natural break, such as the end of the current turn, that you sent feedback to Cloudflare. Include the `submission_id`."

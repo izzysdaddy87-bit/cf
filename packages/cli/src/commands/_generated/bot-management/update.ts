@@ -9,11 +9,51 @@ import type { Argv, CommandModule } from "yargs";
 import { createCommandClient, getZoneId } from "#lib/auth.js";
 import { compactBody, parseBody } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"ai-agents-anthropic-agent": { type: "string" },
+		"ai-agents-google-agent": { type: "string" },
+		"ai-agents-instinct": { type: "string" },
+		"ai-agents-muse": { type: "string" },
+		"ai-agents-openai-agent": { type: "string" },
+		"ai-bots-migration-opt-out": { type: "boolean" },
+		"ai-bots-protection": { type: "string" },
+		"ai-search": { type: "string" },
+		"ai-training": { type: "string" },
+		"ai-user": { type: "string" },
+		"bot-preference-sync-enabled": { type: "boolean" },
+		"cf-robots-variant": { type: "string" },
+		"content-bots-protection": { type: "string" },
+		"crawler-protection": { type: "string" },
+		"enable-js": { type: "boolean" },
+		"is-robots-txt-managed": { type: "boolean" },
+		"jsd-api-results-enabled": { type: "boolean" },
+		"fight-mode": { type: "boolean" },
+		"stale-zone-configuration-optimize-wordpress": { type: "boolean" },
+		"stale-zone-configuration-sbfm-definitely-automated": { type: "string" },
+		"stale-zone-configuration-sbfm-likely-automated": { type: "string" },
+		"stale-zone-configuration-sbfm-static-resource-protection": {
+			type: "string",
+		},
+		"stale-zone-configuration-sbfm-verified-bots": { type: "string" },
+		"stale-zone-configuration-suppress-session-score": { type: "boolean" },
+		"stale-zone-configuration-fight-mode": { type: "boolean" },
+		"optimize-wordpress": { type: "boolean" },
+		"sbfm-definitely-automated": { type: "string" },
+		"sbfm-static-resource-protection": { type: "boolean" },
+		"sbfm-verified-bots": { type: "string" },
+		"sbfm-likely-automated": { type: "string" },
+		"auto-update-model": { type: "boolean" },
+		"bm-cookie-enabled": { type: "boolean" },
+		"suppress-session-score": { type: "boolean" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			'$0 bot-management update\n\nUpdates the Bot Management configuration for a zone. This API is used to update: - **Bot Fight Mode** - **Super Bot Fight Mode** - **Bot Management for Enterprise** See [Bot Plans](https://developers.cloudflare.com/bots/plans/) for more information on the different plans \\ If you recently upgraded or downgraded your plan, refer to the following examples to clean up old configurations. Copy and paste the example body to remove old zone configurations based on your current plan. #### Clean up configuration for Bot Fight Mode plan ```json { "sbfm_likely_automated": "allow", "sbfm_definitely_automated": "allow", "sbfm_verified_bots": "allow", "sbfm_static_resource_protection": false, "optimize_wordpress": false, "suppress_session_score": false } ``` #### Clean up configuration for SBFM Pro plan ```json { "sbfm_likely_automated": "allow", "fight_mode": false } ``` #### Clean up configuration for SBFM Biz plan ```json { "fight_mode": false } ``` #### Clean up configuration for BM Enterprise Subscription plan It is strongly recommended that you ensure you have [custom rules](https://developers.cloudflare.com/waf/custom-rules/) in place to protect your zone before disabling the SBFM rules. Without these protections, your zone is vulnerable to attacks. ```json { "sbfm_likely_automated": "allow", "sbfm_definitely_automated": "allow", "sbfm_verified_bots": "allow", "sbfm_static_resource_protection": false, "optimize_wordpress": false, "fight_mode": false } ```'

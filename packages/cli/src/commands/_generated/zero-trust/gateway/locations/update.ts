@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, parseObjectArray } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -21,6 +22,26 @@ import { promptForRequiredField } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"client-default": { type: "boolean" },
+		"dns64-enabled": { type: "boolean" },
+		"dns-destination-ips-id": { type: "string" },
+		"ecs-support": { type: "boolean" },
+		"endpoints-doh-enabled": { type: "boolean" },
+		"endpoints-doh-networks": { type: "string" },
+		"endpoints-doh-require-token": { type: "boolean" },
+		"endpoints-dot-enabled": { type: "boolean" },
+		"endpoints-dot-networks": { type: "string" },
+		"endpoints-ipv4-enabled": { type: "boolean" },
+		"endpoints-ipv6-enabled": { type: "boolean" },
+		"endpoints-ipv6-networks": { type: "string" },
+		"max-ttl-mode": { type: "string" },
+		"max-ttl-ttl-secs": { type: "number" },
+		name: { type: "string" },
+		networks: { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 zero-trust gateway locations update <location-id>\n\nUpdate a configured Zero Trust Gateway location."

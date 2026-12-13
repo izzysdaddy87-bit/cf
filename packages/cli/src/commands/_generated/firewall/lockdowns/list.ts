@@ -8,12 +8,27 @@ import type { ArgClassification } from "#lib/telemetry/index.js";
 import type { Argv, CommandModule } from "yargs";
 import { createCommandClient, getZoneId } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		page: { type: "number" },
+		description: { type: "string" },
+		"modified-on": { type: "string" },
+		ip: { type: "string" },
+		priority: { type: "number" },
+		"uri-search": { type: "string" },
+		"ip-range-search": { type: "string" },
+		"per-page": { type: "number" },
+		"created-on": { type: "string" },
+		"description-search": { type: "string" },
+		"ip-search": { type: "string" },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			"$0 firewall lockdowns list\n\nFetches Zone Lockdown rules. You can filter the results using several optional parameters."

@@ -12,6 +12,7 @@ import {
 	resolveAccountIdSilent,
 } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -19,6 +20,32 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		cursor: { type: "string" },
+		"per-page": { type: "number" },
+		"feed-id": { type: "string", array: true },
+		"article-id": { type: "string", array: true },
+		read: { type: "boolean" },
+		"tag-id": { type: "string", array: true },
+		"tag-category-id": { type: "string", array: true },
+		tag: { type: "string" },
+		"tag-category": { type: "string" },
+		"include-total": { type: "boolean" },
+		search: { type: "string" },
+		"published-after": { type: "string" },
+		"published-before": { type: "string" },
+		"fetched-after": { type: "string" },
+		"fetched-before": { type: "string" },
+		"feed-category": { type: "string" },
+		"feed-category-id": { type: "string", array: true },
+		"source-type": { type: "string" },
+		"tag-applied-by": { type: "string" },
+		"pir-id": { type: "string" },
+		"min-relevance": { type: "string" },
+		severity: { type: "string", array: true },
+		sort: { type: "string" },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			"$0 cloudforce-one threat-signals articles list\n\nLists articles from the account's Threat Signals feeds."

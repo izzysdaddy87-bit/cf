@@ -42,29 +42,30 @@ import type { CommonYargsOptions, InferArgs } from "../../lib/cli-types.js";
 import type { BuildOutput } from "@cloudflare/build-output-utils";
 import type { PreviewResult } from "@cloudflare/deploy-helpers";
 import type { Argv, CommandModule } from "yargs";
-import { markFilePathOptions } from "#lib/file-options.js";
+import { withFileOptions } from "#lib/file-options.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
-	markFilePathOptions(yargs, "secrets-file");
-	return yargs
-		.positional("directory", staticAssetsDirectoryOption)
-		.option("preview-name", {
-			type: "string",
-			description:
-				"Preview name. Defaults to the current CI or Git branch; required if no branch is available.",
-		})
-		.option("prebuilt", {
-			type: "boolean",
-			description:
-				"Use existing Preview Build Output Specification files without building",
-			default: false,
-		})
-		.option("worker", buildOutputWorkerOption)
-		.option("secrets-file", {
-			type: "string",
-			description: previewSecretsFileDescription,
-			requiresArg: true,
-		});
+	return withFileOptions(
+		yargs.positional("directory", staticAssetsDirectoryOption),
+		{
+			"preview-name": {
+				type: "string",
+				description:
+					"Preview name. Defaults to the current CI or Git branch; required if no branch is available.",
+			},
+			prebuilt: {
+				type: "boolean",
+				description:
+					"Use existing Preview Build Output Specification files without building",
+				default: false,
+			},
+			worker: buildOutputWorkerOption,
+		}
+	).option("secrets-file", {
+		type: "string",
+		description: previewSecretsFileDescription,
+		requiresArg: true,
+	});
 }
 
 type PreviewDeployArgs = InferArgs<typeof builder>;

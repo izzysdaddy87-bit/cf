@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from "vite-plus/test";
 import yargs, { type CommandModule } from "yargs";
 import { derive } from "../../../../generator/plugin/args.js";
 import { compactBody, parseBody } from "../../../lib/body-parser.js";
+import { registerFileOptions } from "../../../lib/file-options.js";
 import {
 	bodyParam,
 	find,
@@ -203,6 +204,7 @@ describe("emitted nested overrides and metadata", () => {
 				.replace("export default command;", "command;");
 			const formatDryRun = vi.fn();
 			const command = new Script(source).runInNewContext({
+				registerFileOptions,
 				compactBody,
 				parseBody,
 				formatDryRun,

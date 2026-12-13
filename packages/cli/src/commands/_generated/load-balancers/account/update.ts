@@ -19,6 +19,7 @@ import {
 	parseObjectArray,
 } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -27,6 +28,37 @@ import { promptForRequiredField } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"adaptive-routing-failover-across-pools": { type: "boolean" },
+		"country-pools": { type: "string" },
+		"default-pools": { type: "string", array: true },
+		description: { type: "string" },
+		enabled: { type: "boolean" },
+		"fallback-pool": { type: "string" },
+		"location-strategy-mode": { type: "string" },
+		"location-strategy-prefer-ecs": { type: "string" },
+		name: { type: "string" },
+		networks: { type: "string", array: true },
+		"pool-sets": { type: "string" },
+		"pop-pools": { type: "string" },
+		proxied: { type: "boolean" },
+		"random-steering-default-weight": { type: "number" },
+		"random-steering-pool-weights": { type: "string" },
+		"region-pools": { type: "string" },
+		rules: { type: "string" },
+		"session-affinity": { type: "string" },
+		"session-affinity-attributes-drain-duration": { type: "number" },
+		"session-affinity-attributes-headers": { type: "string", array: true },
+		"session-affinity-attributes-require-all-headers": { type: "boolean" },
+		"session-affinity-attributes-samesite": { type: "string" },
+		"session-affinity-attributes-secure": { type: "string" },
+		"session-affinity-attributes-zero-downtime-failover": { type: "string" },
+		"session-affinity-ttl": { type: "number" },
+		"steering-policy": { type: "string" },
+		ttl: { type: "number" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 load-balancers account update <load-balancer-id>\n\nUpdate a configured account or zone-scoped load balancer.\n\nRuns against your account. Pass --zone to run against a zone instead. CLOUDFLARE_ZONE_ID is ignored."

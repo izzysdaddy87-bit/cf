@@ -14,6 +14,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -21,6 +22,47 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"allow-authenticate-via-warp": { type: "boolean" },
+		"auth-domain": { type: "string" },
+		"auto-redirect-to-identity": { type: "boolean" },
+		"custom-pages-forbidden": { type: "string" },
+		"custom-pages-identity-denied": { type: "string" },
+		"deny-unmatched-requests": { type: "boolean" },
+		"deny-unmatched-requests-exempted-zone-names": {
+			type: "string",
+			array: true,
+		},
+		"disable-end-user-app-creation": { type: "boolean" },
+		"is-ui-read-only": { type: "boolean" },
+		"login-design-background-color": { type: "string" },
+		"login-design-footer-text": { type: "string" },
+		"login-design-header-text": { type: "string" },
+		"login-design-logo-path": { type: "string" },
+		"login-design-text-color": { type: "string" },
+		"mfa-config-allowed-authenticators": { type: "string", array: true },
+		"mfa-config-amr-matching-session-duration": { type: "string" },
+		"mfa-config-required-aaguids": { type: "string" },
+		"mfa-config-session-duration": { type: "string" },
+		"mfa-piv-key-requirements-pin-policy": { type: "string" },
+		"mfa-piv-key-requirements-require-fips-device": { type: "boolean" },
+		"mfa-piv-key-requirements-ssh-key-size": { type: "string", array: true },
+		"mfa-piv-key-requirements-ssh-key-type": { type: "string", array: true },
+		"mfa-piv-key-requirements-touch-policy": { type: "string" },
+		"mfa-required-for-all-apps": { type: "boolean" },
+		name: { type: "string" },
+		"service-token-inactivity-action": { type: "string" },
+		"service-token-inactivity-enabled": { type: "boolean" },
+		"service-token-inactivity-inactivity-threshold-days": { type: "number" },
+		"session-duration": { type: "string" },
+		"strict-service-token-auth": { type: "boolean" },
+		"ui-read-only-toggle-reason": { type: "string" },
+		"user-seat-expiration-inactive-time": { type: "string" },
+		"warp-auth-non-browser-401": { type: "boolean" },
+		"warp-auth-session-duration": { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 zero-trust organization edit\n\nUpdates only the fields included in the request body. Omitted fields keep their current values. To clear `mfa_config` or `mfa_piv_key_requirements`, send the field as `{}`.\n\nRuns against your account. Pass --zone to run against a zone instead. CLOUDFLARE_ZONE_ID is ignored."

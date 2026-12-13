@@ -13,12 +13,33 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, setNestedValue } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"cf-r2-jurisdiction": { type: "string" },
+		"destination-access-key-id": { type: "string" },
+		"destination-provider": { type: "string" },
+		"destination-secret-access-key": { type: "string" },
+		"source-access-key-id": { type: "string" },
+		"source-bucket": { type: "string" },
+		"source-provider": { type: "string" },
+		"source-region": { type: "string" },
+		"source-secret-access-key": { type: "string" },
+		"source-client-email": { type: "string" },
+		"source-private-key": { type: "string" },
+		"source-bucket-url": { type: "string" },
+		"source-account-key": { type: "string" },
+		"source-account-name": { type: "string" },
+		"source-container": { type: "string" },
+		"source-sas-token": { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 r2 buckets sippy enable <bucket-name>\n\nConfigures and enables Sippy on-demand migration for an R2 bucket. When a requested object is missing from R2, Sippy serves it from the configured source storage provider and copies it to R2."

@@ -18,12 +18,25 @@ import {
 	setNestedValue,
 } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		branch: { type: "string" },
+		"commit-hash": { type: "string" },
+		"seed-repo-branch": { type: "string" },
+		"seed-repo-files": { type: "string" },
+		"seed-repo-owner": { type: "string" },
+		"seed-repo-path": { type: "string" },
+		"seed-repo-provider": { type: "string" },
+		"seed-repo-repository": { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 builds create <worker>\n\nStart a production build for a branch or commit."

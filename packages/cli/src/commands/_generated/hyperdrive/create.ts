@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -21,6 +22,30 @@ import { promptForRequiredField } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"mtls-ca-certificate-id": { type: "string" },
+		"mtls-certificate-id": { type: "string" },
+		"mtls-sslmode": { type: "string" },
+		name: { type: "string" },
+		"origin-connection-limit": { type: "number" },
+		"integration-custom-database-name": { type: "string" },
+		"integration-database-branch-name": { type: "string" },
+		"integration-database-name": { type: "string" },
+		"integration-organization-name": { type: "string" },
+		"integration-provider": { type: "string" },
+		"integration-scheme": { type: "string" },
+		"origin-database": { type: "string" },
+		"origin-password": { type: "string" },
+		"origin-scheme": { type: "string" },
+		"origin-user": { type: "string" },
+		"origin-host": { type: "string" },
+		"origin-port": { type: "number" },
+		"origin-access-client-id": { type: "string" },
+		"origin-access-client-secret": { type: "string" },
+		"origin-service-id": { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 hyperdrive create\n\nCreates and returns a new Hyperdrive configuration. For a PlanetScale integration, the Cloudflare account must already be linked to PlanetScale in the Hyperdrive dashboard."

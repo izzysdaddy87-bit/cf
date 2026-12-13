@@ -12,6 +12,7 @@ import {
 	resolveAccountIdSilent,
 } from "#lib/auth.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -19,6 +20,23 @@ import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		limit: { type: "number" },
+		direction: { type: "string" },
+		since: { type: "string" },
+		until: { type: "string" },
+		"idp-id": { type: "string", array: true },
+		status: { type: "string", array: true },
+		"resource-type": { type: "string", array: true },
+		"request-method": { type: "string", array: true },
+		"resource-user-email": { type: "string", array: true },
+		"resource-group-name": { type: "string", array: true },
+		"cf-resource-id": { type: "string", array: true },
+		"idp-resource-id": { type: "string", array: true },
+		page: { type: "number" },
+		"per-page": { type: "number" },
+		"dry-run": { type: "boolean" },
+	});
 	return yargs
 		.usage(
 			"$0 zero-trust access logs scim updates list\n\nLists Access SCIM update logs that maintain a record of updates made to User and Group resources synced to Cloudflare via the System for Cross-domain Identity Management (SCIM)."

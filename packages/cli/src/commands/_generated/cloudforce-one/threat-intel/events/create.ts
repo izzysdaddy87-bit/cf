@@ -18,6 +18,7 @@ import {
 	parseObjectArray,
 } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -26,6 +27,32 @@ import { promptForRequiredField } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"account-id-body": { type: "number" },
+		attacker: { type: "string" },
+		"attacker-country": { type: "string" },
+		category: { type: "string" },
+		"dataset-id": { type: "string" },
+		date: { type: "string" },
+		event: { type: "string" },
+		indicator: { type: "string" },
+		"indicator-type": { type: "string" },
+		indicators: { type: "string" },
+		insight: { type: "string" },
+		"raw-data": { type: "string" },
+		"raw-source": { type: "string" },
+		"raw-tlp": { type: "string" },
+		"source-resource-id": { type: "string" },
+		"source-resource-type": { type: "string" },
+		"source-system": { type: "string" },
+		"source-title": { type: "string" },
+		tags: { type: "string", array: true },
+		"target-country": { type: "string" },
+		"target-industry": { type: "string" },
+		tlp: { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 cloudforce-one threat-intel events create\n\nCreates an event in the dataset given by `datasetId`. Omitting `datasetId` is deprecated: the event is created in the default Cloudforce One Threat Events dataset, and a future release will reject the request. To create a dataset, use `threat-intel datasets create`."

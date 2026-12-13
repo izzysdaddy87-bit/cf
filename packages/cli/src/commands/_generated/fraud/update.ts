@@ -9,11 +9,28 @@ import type { Argv, CommandModule } from "yargs";
 import { createCommandClient, getZoneId } from "#lib/auth.js";
 import { compactBody, parseBody } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"authentication-settings-failure-criteria-kind": { type: "string" },
+		"authentication-settings-failure-criteria-status-codes": {
+			type: "string",
+			array: true,
+		},
+		"authentication-settings-success-criteria-kind": { type: "string" },
+		"authentication-settings-success-criteria-status-codes": {
+			type: "string",
+			array: true,
+		},
+		"user-profiles": { type: "string" },
+		"username-expressions": { type: "string", array: true },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 fraud update\n\nUpdate Fraud Detection settings for a zone. Notes on `username_expressions` behavior: - If omitted or set to null, expressions are not modified. - If provided as an empty array `[]`, all expressions will be cleared."

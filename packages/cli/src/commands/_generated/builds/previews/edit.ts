@@ -18,12 +18,29 @@ import {
 	setNestedValue,
 } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		worker: { type: "string" },
+		"auto-build": { type: "boolean" },
+		"auto-delete": { type: "boolean" },
+		branch: { type: "string" },
+		"settings-build-caching-enabled": { type: "boolean" },
+		"settings-build-command": { type: "string" },
+		"settings-build-token-uuid": { type: "string" },
+		"settings-deploy-command": { type: "string" },
+		"settings-environment-variables": { type: "string" },
+		"settings-path-excludes": { type: "string", array: true },
+		"settings-path-includes": { type: "string", array: true },
+		"settings-root-directory": { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 builds previews edit <preview>\n\nUpdate a single Preview of a Worker. Supports partial updates to the tracked branch, the automation flags, and the build settings."

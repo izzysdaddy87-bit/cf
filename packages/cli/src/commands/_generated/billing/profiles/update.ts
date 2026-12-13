@@ -13,12 +13,36 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
 import { withProgress } from "#lib/progress.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		address: { type: "string" },
+		address2: { type: "string" },
+		"billing-email": { type: "string" },
+		"buying-rate-plan": { type: "string" },
+		"captcha-challenge-jwt": { type: "string" },
+		"cf-turnstile-response": { type: "string" },
+		city: { type: "string" },
+		company: { type: "string" },
+		country: { type: "string" },
+		"first-name": { type: "string" },
+		"h-captcha-response": { type: "string" },
+		"last-name": { type: "string" },
+		"preferred-locale": { type: "string" },
+		"secondary-billing-email": { type: "string" },
+		state: { type: "string" },
+		"tax-id-type": { type: "string" },
+		telephone: { type: "string" },
+		vat: { type: "string" },
+		zipcode: { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 billing profiles update\n\nUpdates the billing profile for an account."

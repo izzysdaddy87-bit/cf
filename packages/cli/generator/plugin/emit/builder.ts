@@ -43,7 +43,7 @@ export function bodyOptionDescription(op: Ctx["op"]): string {
 }
 
 /** `generateBuilderLines`. */
-export function builderLines(ctx: Ctx): string[] {
+export function builderLines(ctx: Ctx, fileOptions = obj()): string[] {
 	const d = ctx.derived;
 	const op = ctx.op;
 	const positional = positionals(d);
@@ -86,6 +86,11 @@ export function builderLines(ctx: Ctx): string[] {
 					: "string";
 		const demand =
 			arg.required && !arg.isZone && !arg.isWorkerName && !skipDemand;
+		fileOptions[name] = {
+			type,
+			...(scalarArray ? { array: true } : {}),
+			...(arg.isWorkerName ? { alias: WORKER_ALIASES } : {}),
+		};
 		lines.push(
 			option(name, [
 				["type", type],
@@ -115,15 +120,18 @@ export function builderLines(ctx: Ctx): string[] {
 			lines.push(`.group(${stringify(name)}, theme.brand('Options'))`);
 		}
 	}
+	fileOptions["dry-run"] = { type: "boolean" };
 	lines.push(
 		`.option("dry-run", {"type":"boolean","description":"Validate and show what would happen without executing","default":false})`
 	);
 	if (ctx.isDelete) {
+		fileOptions.force = { type: "boolean", alias: "f" };
 		lines.push(
 			`.option("force", {"type":"boolean","alias":"f","description":"Skip confirmation (useful in scripts and CI)","default":false})`
 		);
 	}
 	if (d.hasBody) {
+		fileOptions.body = { type: "string" };
 		const baseDescription = bodyOptionDescription(op);
 		const apiDescription = op.requestBodyDescription;
 		const desc =
@@ -138,6 +146,7 @@ export function builderLines(ctx: Ctx): string[] {
 		lines.push("      })");
 	}
 	if (ctx.outputKind === "binary") {
+		fileOptions.text = { type: "boolean" };
 		lines.push(
 			`.option("text", {"type":"boolean","description":"Decode the response body as UTF-8 text instead of writing raw bytes","default":false})`
 		);
@@ -154,6 +163,7 @@ export function builderLines(ctx: Ctx): string[] {
 				: field.type === "boolean"
 					? "boolean"
 					: "string";
+		fileOptions[flag] = { type };
 		lines.push(`      .option('${flag}', {`);
 		lines.push(`        type: '${type}',`);
 		lines.push(`        description: '${escapeSingle(field.description)}',`);

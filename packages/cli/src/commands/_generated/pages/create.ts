@@ -13,6 +13,7 @@ import {
 } from "#lib/auth.js";
 import { compactBody, parseBody, parseJsonMap } from "#lib/body-parser.js";
 import { formatDryRun } from "#lib/dry-run.js";
+import { registerFileOptions } from "#lib/file-options.js";
 import { finiteNumber } from "#lib/input-validation.js";
 import { LOCAL_ACCOUNT_ID } from "#lib/local.js";
 import { formatOutput } from "#lib/output.js";
@@ -21,6 +22,92 @@ import { promptForRequiredField } from "#lib/prompt.js";
 import { runWithTelemetry } from "#lib/telemetry/index.js";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
+	registerFileOptions(yargs, {
+		"build-config-build-caching": { type: "boolean" },
+		"build-config-build-command": { type: "string" },
+		"build-config-destination-dir": { type: "string" },
+		"build-config-root-dir": { type: "string" },
+		"build-config-web-analytics-tag": { type: "string" },
+		"build-config-web-analytics-token": { type: "string" },
+		"deployment-configs-preview-ai-bindings": { type: "string" },
+		"deployment-configs-preview-always-use-latest-compatibility-date": {
+			type: "boolean",
+		},
+		"deployment-configs-preview-analytics-engine-datasets": { type: "string" },
+		"deployment-configs-preview-browsers": { type: "string" },
+		"deployment-configs-preview-build-image-major-version": { type: "number" },
+		"deployment-configs-preview-compatibility-date": { type: "string" },
+		"deployment-configs-preview-compatibility-flags": {
+			type: "string",
+			array: true,
+		},
+		"deployment-configs-preview-d1-databases": { type: "string" },
+		"deployment-configs-preview-durable-object-namespaces": { type: "string" },
+		"deployment-configs-preview-env-vars": { type: "string" },
+		"deployment-configs-preview-fail-open": { type: "boolean" },
+		"deployment-configs-preview-hyperdrive-bindings": { type: "string" },
+		"deployment-configs-preview-kv-namespaces": { type: "string" },
+		"deployment-configs-preview-limits-cpu-ms": { type: "number" },
+		"deployment-configs-preview-mtls-certificates": { type: "string" },
+		"deployment-configs-preview-placement-mode": { type: "string" },
+		"deployment-configs-preview-queue-producers": { type: "string" },
+		"deployment-configs-preview-r2-buckets": { type: "string" },
+		"deployment-configs-preview-services": { type: "string" },
+		"deployment-configs-preview-usage-model": { type: "string" },
+		"deployment-configs-preview-vectorize-bindings": { type: "string" },
+		"deployment-configs-preview-wrangler-config-hash": { type: "string" },
+		"deployment-configs-production-ai-bindings": { type: "string" },
+		"deployment-configs-production-always-use-latest-compatibility-date": {
+			type: "boolean",
+		},
+		"deployment-configs-production-analytics-engine-datasets": {
+			type: "string",
+		},
+		"deployment-configs-production-browsers": { type: "string" },
+		"deployment-configs-production-build-image-major-version": {
+			type: "number",
+		},
+		"deployment-configs-production-compatibility-date": { type: "string" },
+		"deployment-configs-production-compatibility-flags": {
+			type: "string",
+			array: true,
+		},
+		"deployment-configs-production-d1-databases": { type: "string" },
+		"deployment-configs-production-durable-object-namespaces": {
+			type: "string",
+		},
+		"deployment-configs-production-env-vars": { type: "string" },
+		"deployment-configs-production-fail-open": { type: "boolean" },
+		"deployment-configs-production-hyperdrive-bindings": { type: "string" },
+		"deployment-configs-production-kv-namespaces": { type: "string" },
+		"deployment-configs-production-limits-cpu-ms": { type: "number" },
+		"deployment-configs-production-mtls-certificates": { type: "string" },
+		"deployment-configs-production-placement-mode": { type: "string" },
+		"deployment-configs-production-queue-producers": { type: "string" },
+		"deployment-configs-production-r2-buckets": { type: "string" },
+		"deployment-configs-production-services": { type: "string" },
+		"deployment-configs-production-usage-model": { type: "string" },
+		"deployment-configs-production-vectorize-bindings": { type: "string" },
+		"deployment-configs-production-wrangler-config-hash": { type: "string" },
+		name: { type: "string" },
+		"production-branch": { type: "string" },
+		"source-config-deployments-enabled": { type: "boolean" },
+		"source-config-owner": { type: "string" },
+		"source-config-owner-id": { type: "string" },
+		"source-config-path-excludes": { type: "string", array: true },
+		"source-config-path-includes": { type: "string", array: true },
+		"source-config-pr-comments-enabled": { type: "boolean" },
+		"source-config-preview-branch-excludes": { type: "string", array: true },
+		"source-config-preview-branch-includes": { type: "string", array: true },
+		"source-config-preview-deployment-setting": { type: "string" },
+		"source-config-production-branch": { type: "string" },
+		"source-config-production-deployments-enabled": { type: "boolean" },
+		"source-config-repo-id": { type: "string" },
+		"source-config-repo-name": { type: "string" },
+		"source-type": { type: "string" },
+		"dry-run": { type: "boolean" },
+		body: { type: "string" },
+	});
 	return yargs
 		.usage(
 			"$0 pages create\n\nCreate a Cloudflare Pages project for configuring and deploying a site or application."
